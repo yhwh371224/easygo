@@ -8,6 +8,24 @@ from utils.prepay_helper import is_foreign_number
 # Commission is handled separately via each Driver's own commission_rate=0.
 OWNER_DRIVER_NAMES = {'sam', 'sung', 'peter'}
 
+# Drivers whose cost is booked straight from the bank, not from a settlement:
+# 'ugo' = Uber for Business. For pickups on/after
+# accounting.conf.UBER_BANK_EXPENSE_FROM their bookings are never settled and
+# driver_price stays empty (no "price − 10" placeholder) — the UBER *BUSINESS
+# bank row is the expense (owner, 2026-11-30).
+BANK_EXPENSED_DRIVER_NAMES = {'ugo'}
+
+
+def is_bank_expensed(driver, pickup_date):
+    """True if this driver's ride on pickup_date is expensed from the bank."""
+    from accounting.conf import UBER_BANK_EXPENSE_FROM
+    return (
+        driver is not None
+        and (driver.driver_name or '').strip().lower() in BANK_EXPENSED_DRIVER_NAMES
+        and pickup_date is not None
+        and pickup_date >= UBER_BANK_EXPENSE_FROM
+    )
+
 # % of driver_price held back from drivers not registered for GST
 # (see Post.non_gst_deduction).
 NON_GST_DEDUCTION_RATE = Decimal('10')
@@ -431,8 +449,17 @@ class Post(models.Model):
             uf = kwargs.get('update_fields')
             if uf is not None:
                 kwargs['update_fields'] = set(uf) | {'commission_amount_override'}
+        # Uber (Ugo) rides are expensed from the bank row, so the booking
+        # carries no driver_price — a "price − 10" placeholder would only be
+        # mistaken for the real Uber charge.
+        if is_bank_expensed(self.driver if self.driver_id else None, self.pickup_date):
+            if self.driver_price:
+                self.driver_price = ''
+                uf = kwargs.get('update_fields')
+                if uf is not None:
+                    kwargs['update_fields'] = set(uf) | {'driver_price'}
         # Until driver_price is manually set, it follows price minus 10.
-        if not self.driver_price:
+        elif not self.driver_price:
             try:
                 self.driver_price = str(Decimal(str(self.price)) - Decimal('10'))
             except (InvalidOperation, TypeError):

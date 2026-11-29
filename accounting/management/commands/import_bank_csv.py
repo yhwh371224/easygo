@@ -168,7 +168,19 @@ class Command(BaseCommand):
                     skipped_transfer += 1
                     continue
 
-                if self._is_driver_payment(description, desc_upper):
+                # Uber for Business: before the cutoff the Ugo settlement
+                # already holds the expense (skip, like any driver payout);
+                # from the cutoff the bank row itself is the expense.
+                is_uber_business = conf.UBER_BUSINESS_MARKER in desc_upper
+                if is_uber_business:
+                    try:
+                        uber_date = datetime.strptime(date_str, '%d/%m/%Y').date()
+                    except ValueError:
+                        uber_date = None
+                    if uber_date is None or uber_date < conf.UBER_BANK_EXPENSE_FROM:
+                        skipped_driver += 1
+                        continue
+                elif self._is_driver_payment(description, desc_upper):
                     skipped_driver += 1
                     continue
 
@@ -203,10 +215,18 @@ class Command(BaseCommand):
                     continue
 
                 needs_review = gross >= conf.REVIEW_THRESHOLD
-                is_personal = self._contains_any(
+                is_personal = not is_uber_business and self._contains_any(
                     desc_upper, conf.PERSONAL_EXPENSE_MARKERS)
 
-                if is_personal:
+                if is_uber_business:
+                    # Subcontracted customer ride (Uber is GST-registered), so
+                    # the full charge carries GST at 1/11.
+                    gst_code = 'gst'
+                    gst_amount = (gross / Decimal('11')).quantize(
+                        Decimal('0.01'), rounding=ROUND_HALF_UP)
+                    auto_flag = True
+                    category = conf.UBER_BUSINESS_CATEGORY
+                elif is_personal:
                     # Personal spend on the company account: recorded so the
                     # amount owed back stays visible, but excluded outright —
                     # no GST claim, no deduction, never triaged into P&L.

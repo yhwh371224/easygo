@@ -4,7 +4,8 @@ from django.utils import timezone
 
 from accounting.conf import GST_REGISTRATION_DATE
 from blog.models import DriverSettlement
-from blog.models.booking import OWNER_DRIVER_NAMES
+from blog.models.booking import BANK_EXPENSED_DRIVER_NAMES, OWNER_DRIVER_NAMES
+from accounting.conf import UBER_BANK_EXPENSE_FROM
 from blog.models.driver import DriverSettlementItem
 from blog.models import Post
 from blog.utils.number_generate import generate_settlement_number
@@ -46,6 +47,10 @@ class SettlementService:
         ).exclude(price__isnull=True).exclude(price='').exclude(
             driversettlementitem__isnull=False
         )
+        # Uber (Ugo) rides from UBER_BANK_EXPENSE_FROM are expensed from the
+        # UBER *BUSINESS bank row; a settlement would count them twice.
+        if (driver.driver_name or '').strip().lower() in BANK_EXPENSED_DRIVER_NAMES:
+            posts = posts.filter(pickup_date__lt=UBER_BANK_EXPENSE_FROM)
 
         if not posts.exists():
             return None

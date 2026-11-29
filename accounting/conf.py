@@ -109,8 +109,24 @@ ATO_PAYMENT_PATTERN = r'\bATO\b'
 #   as 'Transfer To MIN SOO KANG NetBank EasyGo'. The 2026-11-01 $1,652.40
 #   transfer equals Don's SYD-DON-261031-SET-01 settlement, which already
 #   wrote the 'subcontract' expense — same rule as ENEX: settle first.
-DRIVER_PAYOUT_MARKERS = ['A REZAI', 'D S KANG', 'UBER *BUSINESS', 'ENEX SERVICES',
+DRIVER_PAYOUT_MARKERS = ['A REZAI', 'D S KANG', 'ENEX SERVICES',
                          'MIN SOO KANG']
+
+# Uber for Business (driver 'Ugo', RASIER PACIFIC PTY LTD, GST-registered).
+# Until UBER_BANK_EXPENSE_FROM the expense came from a Ugo DriverSettlement
+# built on each booking's driver_price, and the 'UBER *BUSINESS' bank rows
+# were skipped. From that date (owner, 2026-11-30) the bank row is the
+# expense: it is exactly what Uber charged, tips and fare changes included,
+# and it also catches Uber jobs never assigned to Ugo. Rows dated on/after
+# the cutoff are imported as a 'subcontract' expense with GST = gross/11;
+# Ugo bookings from the cutoff are never settled and keep no driver_price
+# (see blog.models.booking.BANK_EXPENSED_DRIVER_NAMES), so nothing is counted
+# twice. Rows before the cutoff are still skipped — their settlements stand.
+# Checked before PERSONAL_EXPENSE_MARKERS, whose broader 'UBER' (UBER *EATS)
+# would otherwise mark them personal.
+UBER_BUSINESS_MARKER = 'UBER *BUSINESS'
+UBER_BANK_EXPENSE_FROM = date(2026, 11, 30)
+UBER_BUSINESS_CATEGORY = 'subcontract'
 
 # Bank CSV import: expense rows at/above this amount are held for human triage.
 REVIEW_THRESHOLD = Decimal('1000')

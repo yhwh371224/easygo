@@ -3922,11 +3922,18 @@ class UgoArrivalEmailTests(TestCase):
         self.assertFalse(ctx['is_ugo_arrival'])
 
     def test_settlement_without_region(self):
-        """Ugo covers every region, so it has no region — settling must still work."""
+        """Ugo covers every region, so it has no region — settling must still work.
+
+        Only rides before UBER_BANK_EXPENSE_FROM are settled; later ones are
+        expensed from the UBER *BUSINESS bank row instead."""
+        from accounting.conf import UBER_BANK_EXPENSE_FROM
         from blog.services.settlement_service import SettlementService
 
         post, _ = self._context('Pickup from Intl Airport')
-        Post.objects.filter(pk=post.pk).update(price='120', paid='120', driver_price='100')
+        Post.objects.filter(pk=post.pk).update(
+            price='120', paid='120', driver_price='100',
+            pickup_date=UBER_BANK_EXPENSE_FROM - datetime.timedelta(days=1))
+        post.refresh_from_db()
         settlement = SettlementService.create_settlement(
             self.ugo, post.pickup_date, post.pickup_date)
 

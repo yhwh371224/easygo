@@ -1,11 +1,13 @@
 """
 Compare an Uber for Business transaction CSV against the books. Read-only.
 
-Uber rides are booked as driver 'Ugo' and reach the P&L only through a
-DriverSettlement, because the UBER *BUSINESS bank rows are skipped at import
-(see accounting.conf.DRIVER_PAYOUT_MARKERS). A trip that never got assigned to
-Ugo therefore leaves no trace in the books. This command starts from Uber's own
-list so those trips show up, and prints whatever doesn't line up:
+Uber rides are booked as driver 'Ugo'. Before conf.UBER_BANK_EXPENSE_FROM
+they reach the P&L only through a DriverSettlement (the UBER *BUSINESS bank
+rows are skipped at import), so a trip never assigned to Ugo leaves no trace in
+the books. From that date the bank row itself is the expense, so those trips
+are checked against the imported bank rows instead of driver_price and
+settlements. This command starts from Uber's own list so every trip shows up,
+and prints whatever doesn't line up:
 
     python manage.py reconcile_uber u4b_transaction_csv.csv
     python manage.py reconcile_uber u4b_transaction_csv.csv --bank bank10.csv bank11.csv
@@ -19,6 +21,7 @@ from decimal import Decimal, InvalidOperation
 
 from django.core.management.base import BaseCommand, CommandError
 
+from accounting import conf
 from accounting.models import Transaction
 from blog.models import Post
 
@@ -168,6 +171,19 @@ def check_trip(trip, post):
     if not is_ugo(post):
         driver = post.driver.driver_name if post.driver else 'none'
         problems.append(f'driver is {driver}, should be Ugo')
+    if trip['date'] >= conf.UBER_BANK_EXPENSE_FROM:
+        # From the cutoff the UBER *BUSINESS bank row is the expense: no
+        # driver_price, no settlement — just check the row was imported.
+        rows = Transaction.objects.filter(
+            category=conf.UBER_BUSINESS_CATEGORY, source='bank', excluded=False,
+            description__icontains=conf.UBER_BUSINESS_MARKER,
+            date__gte=trip['date'] - BANK_DATE_WINDOW,
+            date__lte=trip['date'] + BANK_DATE_WINDOW,
+        )
+        for charge in trip['charges']:
+            if not rows.filter(gross_amount=charge['amount']).exists():
+                problems.append(f"bank expense for ${charge['amount']} not imported yet")
+        return problems, None, None
     if to_decimal(post.driver_price) != amount:
         problems.append(f'driver_price is {post.driver_price}, should be {amount}')
 

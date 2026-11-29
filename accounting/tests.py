@@ -172,3 +172,97 @@ class ReconcileUberTests(TestCase):
         path = self._file('other.csv', 'a,b,c\n')
         with self.assertRaises(CommandError):
             call_command('reconcile_uber', path, stdout=io.StringIO())
+
+
+class UberBankExpenseTests(TestCase):
+    """From UBER_BANK_EXPENSE_FROM the UBER *BUSINESS bank row is the Uber
+    expense: Ugo bookings carry no driver_price and are never settled."""
+
+    def setUp(self):
+        from accounting import conf
+        self.cutoff = conf.UBER_BANK_EXPENSE_FROM
+        self.ugo = Driver.objects.create(
+            driver_name='Ugo', driver_contact='0406783559', gst_registered=True,
+        )
+        self.other = Driver.objects.create(driver_name='Ali', driver_contact='0400000001')
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+
+    def _import(self, text):
+        path = os.path.join(self.dir.name, 'bank.csv')
+        with open(path, 'w', encoding='utf-8') as handle:
+            handle.write(text)
+        call_command('import_bank_csv', path, stdout=io.StringIO())
+
+    def _post(self, driver, pickup_date, price='65', driver_price=''):
+        return Post.objects.create(
+            name='Test Guest', contact='0400000000', driver=driver,
+            pickup_date=pickup_date, pickup_time='10:00', price=price,
+            driver_price=driver_price,
+        )
+
+    def test_uber_business_row_from_cutoff_is_subcontract_expense(self):
+        self._import('01/12/2026,"-55.00","UBER *BUSINESS TRIP HELP. Sydney AU Card xx9565","+1"\n')
+        row = Transaction.objects.get()
+        self.assertEqual(row.category, 'subcontract')
+        self.assertEqual(row.gst_code, 'gst')
+        self.assertEqual(row.gst_amount, Decimal('5.00'))
+        self.assertEqual(row.gross_amount, Decimal('55.00'))
+        self.assertFalse(row.excluded)
+
+    def test_uber_business_row_before_cutoff_is_still_skipped(self):
+        self._import('29/11/2026,"-55.00","UBER *BUSINESS TRIP HELP. Sydney AU Card xx9565","+1"\n')
+        self.assertFalse(Transaction.objects.exists())
+
+    def test_uber_eats_stays_personal(self):
+        self._import('01/12/2026,"-30.00","UBER *EATS Sydney AU Card xx9565","+1"\n')
+        row = Transaction.objects.get()
+        self.assertTrue(row.excluded)
+        self.assertEqual(row.category, 'personal_drawings')
+
+    def test_ugo_booking_from_cutoff_has_no_driver_price(self):
+        post = self._post(self.ugo, self.cutoff)
+        self.assertFalse(post.driver_price)
+        # A booking first saved without a driver gets the placeholder, which
+        # is dropped once it moves to Ugo.
+        post = self._post(None, self.cutoff)
+        self.assertEqual(post.driver_price, '55')
+        post.driver = self.ugo
+        post.save()
+        post.refresh_from_db()
+        self.assertFalse(post.driver_price)
+
+    def test_ugo_booking_before_cutoff_keeps_driver_price(self):
+        post = self._post(self.ugo, self.cutoff - datetime.timedelta(days=1), driver_price='48.16')
+        self.assertEqual(post.driver_price, '48.16')
+
+    def test_other_driver_still_gets_placeholder(self):
+        post = self._post(self.other, self.cutoff)
+        self.assertEqual(post.driver_price, '55')
+
+    def test_ugo_settlement_skips_rides_from_cutoff(self):
+        from blog.services.settlement_service import SettlementService
+        before = self._post(self.ugo, self.cutoff - datetime.timedelta(days=1), driver_price='48.16')
+        after = self._post(self.ugo, self.cutoff)
+        settlement = SettlementService.create_settlement(
+            self.ugo, self.cutoff - datetime.timedelta(days=1), self.cutoff)
+        posts = {item.post_id for item in settlement.items.all()}
+        self.assertEqual(posts, {before.pk})
+        self.assertIsNone(SettlementService.create_settlement(self.ugo, self.cutoff, self.cutoff))
+        self.assertFalse(after.driversettlementitem_set.exists())
+
+    def test_reconcile_checks_bank_row_from_cutoff(self):
+        self._post(self.ugo, self.cutoff)
+        path = os.path.join(self.dir.name, 'uber.csv')
+        with open(path, 'w', encoding='utf-8') as handle:
+            handle.write('Company:,NEXFLOW\n\nTransactions\n' + HEADER + uber_row(
+                't9', '2026-11-30', '11/30/2026', 'Test', 'Guest',
+                '1 Pyrmont St, Pyrmont NSW 2009', 'Fare', '5.00', '55.00'))
+        out = io.StringIO()
+        call_command('reconcile_uber', path, stdout=out)
+        self.assertIn('not imported yet', out.getvalue())
+
+        self._import('30/11/2026,"-55.00","UBER *BUSINESS TRIP HELP. Sydney AU Card xx9565","+1"\n')
+        out = io.StringIO()
+        call_command('reconcile_uber', path, stdout=out)
+        self.assertIn('No problems found', out.getvalue())
