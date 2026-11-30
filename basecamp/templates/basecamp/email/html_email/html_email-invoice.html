@@ -1,3 +1,4 @@
+{% load email_filters %}
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
@@ -205,7 +206,7 @@
 												{% endif %}
 												<!-- message -->
 												{% if message %}{{ message|linebreaksbr }}{% endif %}<br>
-												{% if notice %}{{ notice|linebreaksbr }}{% endif %}</p>
+												{% with clean_notice=notice|strip_return_marker %}{% if clean_notice %}{{ clean_notice|linebreaksbr }}{% endif %}{% endwith %}</p>
 											</td>
 										</tr>
 										<tr>

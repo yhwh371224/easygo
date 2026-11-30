@@ -4089,13 +4089,55 @@ class RoundTripInvoiceTotalTests(TestCase):
         self.assertEqual(float(leg1.price), 82.5)
         ctx = self._context(leg1)
         self.assertEqual(ctx['total_price'], 165.0)
-        self.assertEqual(ctx['pickup_date'], leg1.pickup_date)
+        self.assertEqual([r['pickup_date'] for r in ctx['bookings']],
+                         [leg1.pickup_date, leg2.pickup_date])
 
     def test_return_leg_invoice_shows_full_total(self):
         leg1, leg2 = self._legs()
         ctx = self._context(leg2)
         self.assertEqual(ctx['total_price'], 165.0)
-        self.assertEqual(ctx['pickup_date'], leg1.pickup_date)
+        self.assertEqual([r['pickup_date'] for r in ctx['bookings']],
+                         [leg1.pickup_date, leg2.pickup_date])
+
+    def test_uses_date_range_invoice_layout(self):
+        from basecamp.views.payments import _build_single_context
+        from django.template.loader import render_to_string
+        leg1, leg2 = self._legs()
+        users = Post.objects.filter(email__iexact='rae@example.com')
+        params = {
+            'email': 'rae@example.com', 'apply_gst_flag': None, 'surcharge_input': None,
+            'discount_input': None, 'toll_input': None, 'deposit_percent_input': None,
+        }
+        template, ctx = _build_single_context(leg1, users, params, '1', datetime.date.today(), 'westpac')
+        self.assertEqual(template, 'html_email-multi-invoice.html')
+        self.assertEqual(len(ctx['bookings']), 2)
+        html = render_to_string(f'basecamp/email/html_email/{template}', ctx)
+        self.assertNotIn('===RETURN===', html)
+
+    def test_fixed_toll_and_surcharge_charged_once(self):
+        leg1, leg2 = self._legs()
+        ctx = self._context_with(leg2, surcharge_input='10', toll_input='20')
+        self.assertEqual(ctx['surcharge'], 10.0)
+        self.assertEqual(ctx['toll'], 20.0)
+        self.assertEqual(ctx['total_price'], 195.0)
+
+    def test_booking_toll_copied_to_both_legs_counts_once(self):
+        leg1, leg2 = self._legs()
+        Post.objects.filter(pk__in=[leg1.pk, leg2.pk]).update(toll='15')
+        leg1.refresh_from_db()
+        ctx = self._context(leg1)
+        self.assertEqual(ctx['toll'], 15.0)
+        self.assertEqual(ctx['total_price'], 180.0)
+
+    def _context_with(self, booking, **overrides):
+        from basecamp.views.payments import _build_single_context
+        params = {
+            'email': 'rae@example.com', 'apply_gst_flag': None, 'surcharge_input': None,
+            'discount_input': None, 'toll_input': None, 'deposit_percent_input': None,
+            **overrides,
+        }
+        users = Post.objects.filter(email__iexact='rae@example.com')
+        return _build_single_context(booking, users, params, '1', datetime.date.today(), 'westpac')[1]
 
 
 # ---------------------------------------------------------------------------

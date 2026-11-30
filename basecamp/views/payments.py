@@ -238,8 +238,15 @@ def _build_booking_row(booking, apply_gst_flag, surcharge_input, toll_input):
     }
 
 
-def _build_multi_context(bookings, params, inv_no, today, DEFAULT_BANK):
-    """Build (template_name, context) for a multi-booking invoice."""
+def _build_multi_context(bookings, params, inv_no, today, DEFAULT_BANK, round_trip=False):
+    """Build (template_name, context) for a multi-booking invoice.
+
+    round_trip=True: the two legs of one return booking. handle_return_trip()
+    copies toll and surcharge in full onto both legs, so a fixed toll/surcharge
+    (typed in or from the booking) is charged once, on the first leg — as the
+    old single return invoice did. A percentage surcharge ("Yes") still applies
+    to each leg's half price, which adds up to the same amount.
+    """
     apply_gst_flag = params['apply_gst_flag']
     surcharge_input = params['surcharge_input']
     discount_input = params['discount_input']
@@ -250,8 +257,13 @@ def _build_multi_context(bookings, params, inv_no, today, DEFAULT_BANK):
     total_price_without_gst = total_paid = grand_total = 0.0
     total_gst = total_surcharge = total_toll = total_gst_included = 0.0
 
-    for booking in bookings:
-        row = _build_booking_row(booking, apply_gst_flag, surcharge_input, toll_input)
+    for i, booking in enumerate(bookings):
+        row_surcharge, row_toll = surcharge_input, toll_input
+        if round_trip and i > 0:
+            if (surcharge_input or '').strip() != 'Yes':
+                row_surcharge = '0'
+            row_toll = '0'
+        row = _build_booking_row(booking, apply_gst_flag, row_surcharge, row_toll)
         total_price_without_gst += row['price']
         total_gst += row['with_gst']
         total_gst_included += row['gst_included']
@@ -389,50 +401,12 @@ def _build_single_context(user, users, params, inv_no, today, DEFAULT_BANK):
 
     legs = _round_trip_legs(user)
     if legs:
-        # Round-trip: handle_return_trip() split the total into two Post rows,
-        # so the invoice sums both legs back up — whichever leg we were handed
-        # (confirm_booking passes the outbound leg, /invoice/ index 1 is usually
-        # the newer "x" return leg).
-        user1, return_leg = legs
-        doubled_price = (safe_float(user1.price) or 0.0) + (safe_float(return_leg.price) or 0.0)
-        doubled_paid = (safe_float(user1.paid) or 0.0) + (safe_float(return_leg.paid) or 0.0)
-        doubled_with_gst, doubled_gst_included = _gst_lines(apply_gst_flag, doubled_price, user1)
-        doubled_surcharge, _ = _calc_surcharge(surcharge_input, doubled_price, user1)
-        doubled_total = doubled_price + doubled_with_gst + doubled_surcharge + toll - discount
-        balance = round(doubled_total - doubled_paid, 2)
-
-        deposit_percent, deposit_amount, deposit_balance_due = _calc_deposit(
-            params.get('deposit_percent_input'), doubled_total
-        )
-        # paid/price가 각 leg(편도) Post에 절반씩 나뉘어 저장되므로, deposit_amount_due도
-        # 동일하게 절반씩 양쪽 leg에 저장해야 결제 도착 시 임계값 비교가 맞는다.
-        leg_deposit_due = round(deposit_amount / 2, 2) if deposit_amount is not None else None
-        Post.objects.filter(pk__in=[user1.pk, return_leg.pk]).update(deposit_amount_due=leg_deposit_due)
-
-        context = {
-            **shared,
-            "name": user1.invoice_name, "company_name": user1.company_name,
-            "booker_name": user1.booker_name,
-            "booker_contact": user1.booker_contact,
-            "contact": user1.contact,
-            "region": user1.region.name if user1.region_id else "",
-            "pickup_date": user1.pickup_date, "pickup_time": user1.pickup_time,
-            "start_point": user1.start_point, "end_point": user1.end_point,
-            "price": doubled_price, "with_gst": doubled_with_gst,
-            "gst_included": doubled_gst_included,
-            "surcharge": doubled_surcharge, "total_price": doubled_total,
-            "balance": balance, "paid": doubled_paid,
-            "message": user1.message, "no_of_passenger": user1.no_of_passenger,
-            "no_of_baggage": user1.no_of_baggage, "notice": user1.notice,
-            "extra_stop_addresses": user1.extra_stop_addresses or [],
-            "street": user1.street, "suburb": user1.suburb,
-            "return_pickup_time": user1.return_pickup_time,
-            "return_pickup_date": user1.return_pickup_date,
-            "deposit_percent": deposit_percent,
-            "deposit_amount": deposit_amount,
-            "deposit_balance_due": deposit_balance_due,
-        }
-        return "html_email-invoice.html", context
+        # Round-trip: handle_return_trip() split the booking into two Post rows
+        # at half price each. Invoice both legs the way a date-range invoice
+        # does — one row per trip (date, time, from → to) and one total —
+        # whichever leg we were handed (confirm_booking passes the outbound
+        # leg, /invoice/ index 1 is usually the newer "x" return leg).
+        return _build_multi_context(list(legs), params, inv_no, today, DEFAULT_BANK, round_trip=True)
 
     # Standard single booking
     deposit_percent, deposit_amount, deposit_balance_due = _calc_deposit(

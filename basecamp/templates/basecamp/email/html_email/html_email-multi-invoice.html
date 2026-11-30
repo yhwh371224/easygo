@@ -1,3 +1,4 @@
+{% load email_filters %}
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
@@ -94,7 +95,7 @@
               {% endfor %}
               {% endif %}
               {% if booking.message %}Message: {{ booking.message|linebreaksbr }}<br>{% endif %}
-              {% if booking.notice %}Notice: {{ booking.notice|linebreaksbr }}<br>{% endif %}
+              {% with notice=booking.notice|strip_return_marker %}{% if notice %}Notice: {{ notice|linebreaksbr }}<br>{% endif %}{% endwith %}
             </div>
             {% endfor %}
           </td>
