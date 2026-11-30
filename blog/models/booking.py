@@ -1,3 +1,4 @@
+import re
 from decimal import Decimal, ROUND_HALF_UP, InvalidOperation
 
 from django.db import models
@@ -369,6 +370,12 @@ class Post(models.Model):
         return self.booker_name if self.booker_name else self.name
 
     def save(self, *args, **kwargs):
+        # Phone numbers are stored without whitespace ("0412 345 678" ->
+        # "0412345678") so lookups by number (e.g. sms_utils) match exactly.
+        for field in ('contact', 'booker_contact'):
+            value = getattr(self, field)
+            if value:
+                setattr(self, field, re.sub(r'\s+', '', value))
         # Auto: check driver_collected_cash when a non-owner driver is assigned and it's a cash booking
         # (customer paid the driver directly -> excluded from company revenue/GST). Once True,
         # leave it alone; owner drivers' (OWNER_DRIVER_NAMES) own rides are excluded so they stay

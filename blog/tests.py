@@ -289,6 +289,17 @@ class PostModelTests(TestCase):
         )
         self.assertEqual(post.region.slug, 'test-region')
 
+    @patch('blog.bird_proxy.create_bird_mapping', return_value=True)
+    @patch('blog.bird_proxy.close_bird_mapping', return_value=True)
+    def test_phone_numbers_saved_without_spaces(self, mock_close, mock_create):
+        post = Post.objects.create(
+            name='Jo', email='jo@example.com', no_of_passenger='1', price='10',
+            contact=' 0412 345 678 ', booker_contact='+61 400 111 222',
+        )
+        post.refresh_from_db()
+        self.assertEqual(post.contact, '0412345678')
+        self.assertEqual(post.booker_contact, '+61400111222')
+
 
 # ---------------------------------------------------------------------------
 # Post.commission_rate autofill
