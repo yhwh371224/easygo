@@ -10,14 +10,13 @@ from django.core.cache import cache
 
 NAME = 'EasyGo Airport Shuttle'
 URL = 'https://easygoshuttle.com.au'
-STREET = '119 Willoughby Road'
-LOCALITY = 'Crows Nest'
+# 서비스 지역 업체(SAB): 손님이 찾아오는 사무실이 없고 우리가 픽업하러 간다.
+# 구글 비즈니스 프로필도 "주소 없음, 출장 서비스만"이다. 등록 주소(Crows Nest)는
+# 가상 오피스라 사이트·schema·llms.txt 어디에도 거리 주소·우편번호·좌표를 싣지 않는다
+# (오너 결정 2026-11-30). 도시·주만 쓴다.
+LOCALITY = 'Sydney'
 REGION = 'NSW'
-POSTCODE = '2065'
-# 119 Willoughby Rd, Crows Nest (예전 schema 는 시드니 CBD 기본 좌표였다)
-LATITUDE = '-33.8259'
-LONGITUDE = '151.2017'
-OPENING_HOURS = 'Mo-Su 00:00-23:59'   # 본문의 "24/7" 과 맞춘다
+OPENING_HOURS = 'Mo-Su 03:00-23:00'   # 구글 비즈니스 프로필 영업시간과 같게 (오너 2026-11-30: 매일 03–23시)
 
 # ── 오너 확인이 필요한 값 (확인 전에는 비워 둔다) ─────────────────────────
 FOUNDED_YEAR = 2014             # 오너 확인 2026-11-28: 2014 시작, 2020 코로나로 중단, 2023 초 새 경영진으로 재개
@@ -82,8 +81,7 @@ def rounded_down(n, step=100):
 def context(request):
     """템플릿용 context processor: {{ facts.* }}"""
     return {'facts': {
-        'name': NAME, 'url': URL, 'street': STREET, 'locality': LOCALITY, 'region': REGION,
-        'postcode': POSTCODE, 'latitude': LATITUDE, 'longitude': LONGITUDE,
+        'name': NAME, 'url': URL, 'locality': LOCALITY, 'region': REGION,
         'opening_hours': OPENING_HOURS, 'founded_year': FOUNDED_YEAR,
         'p2p_authorisation': P2P_AUTHORISATION, 'abn': ABN, 'same_as': SAME_AS,
         'paused_year': PAUSED_YEAR, 'reopened_year': REOPENED_YEAR,
@@ -106,7 +104,8 @@ def llms_txt(request):
         'before travel, flight tracking, door-to-door.',
         '',
         '## Key facts',
-        f'- Address: {STREET}, {LOCALITY} {REGION} {POSTCODE}, Australia',
+        f'- Based in {LOCALITY} {REGION}, Australia — a mobile service: we pick customers up '
+        'from their address, there is no walk-in office',
         # 총 운행·손님 수는 싣지 않는다 (오너 결정 2026-11-28: 기간과 합치면 하루 운행량이 드러남).
         f'- {n["repeat_pct"]}% of customers have booked more than once (booking records)',
         f'- {n["group_pct"]}% of bookings are groups of 5 or more passengers',

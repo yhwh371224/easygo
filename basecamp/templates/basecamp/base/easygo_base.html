@@ -75,17 +75,15 @@
       {% if region and region.slug == 'sydney' %}
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "119 Willoughby Road",
-        "addressLocality": "Crows Nest",
+        "addressLocality": "Sydney",
         "addressRegion": "NSW",
-        "postalCode": "2065",
         "addressCountry": "AU"
       },
       {% endif %}
       "description": "Private airport shuttle service across Australia. Fast, punctual, luggage-friendly transfer for individuals, families, and groups.",
       "areaServed": { "@type": "Country", "name": "Australia" },
       "priceRange": "$$",
-      "openingHours": "Mo-Su 00:00-23:59",
+      "openingHours": "Mo-Su 03:00-23:00",
       "aggregateRating": { "@type": "AggregateRating", "ratingValue": "{{ google_rating }}", "reviewCount": "{{ google_review_count }}" },
       {% include "basecamp/includes/schema_facts.html" %}
     }

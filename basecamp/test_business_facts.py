@@ -76,16 +76,24 @@ class BusinessFactsTests(TestCase):
         self.assertNotIn('Completed trips', r.content.decode())
         self.assertIn('Founded in 2014', r.content.decode())
         self.assertNotIn('/company/', r.content.decode())
+        self.assertNotIn('Willoughby', r.content.decode())
+        self.assertIn('Based in Sydney NSW', r.content.decode())
 
-    def test_home_schema_is_valid_json_with_same_as_and_real_geo(self, *_):
+    def test_home_schema_is_valid_json_with_same_as_and_no_street_address(self, *_):
         r = self.client.get('/', secure=True)
         business = [b for b in ld_blocks(r.content.decode()) if b.get('@type') == 'LocalBusiness']
         self.assertTrue(business)
         for b in business:
             self.assertIn('sameAs', b)
-        home = [b for b in business if 'geo' in b][0]
-        self.assertEqual(home['geo']['latitude'], business_facts.LATITUDE)
-        self.assertEqual(home['openingHours'], 'Mo-Su 00:00-23:59')
+        # Service-area business: city and state only, never the (virtual
+        # office) street address, postcode or coordinates.
+        for b in business:
+            self.assertNotIn('geo', b)
+            self.assertNotIn('streetAddress', b.get('address', {}))
+            self.assertNotIn('postalCode', b.get('address', {}))
+        self.assertEqual(business[0]['address']['addressLocality'], 'Sydney')
+        self.assertNotIn('Willoughby Road', r.content.decode())
+        self.assertNotIn('Crows Nest,', r.content.decode())
 
     @patch.object(business_facts, 'FOUNDED_YEAR', 2019)
     @patch.object(business_facts, 'P2P_AUTHORISATION', 'BSP-123')
