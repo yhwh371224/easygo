@@ -289,6 +289,19 @@
         {{ suburb.name }} is in {{ suburb.zone_phrase }}.
         Your driver collects you from your door and takes you straight to {{ airport_name }} — no detours, no shared pickups.
       </p>
+      {% if pickup_lead %}
+      {# 실제 예약 기록에서 계산 (regions/pickup_lead.py) — 건수는 보여주지 않는다. #}
+      <h3 class="h5 fw-semibold mt-4 mb-2">When {{ suburb.name }} customers are picked up</h3>
+      <p>Going by our own bookings from {{ suburb.name }}, this is how long before the flight our customers are usually picked up:</p>
+      <ul>
+        {% if pickup_lead.intl %}<li><strong>International flights:</strong> about {{ pickup_lead.intl }} before departure</li>{% endif %}
+        {% if pickup_lead.domestic %}<li><strong>Domestic flights:</strong> about {{ pickup_lead.domestic }} before departure</li>{% endif %}
+      </ul>
+      <p>
+        That covers the drive to {{ airport_name }} and the time we recommend at the airport: 3 hours before an international flight and 2 hours before a domestic one.
+        We confirm the exact pickup time with you when you book.
+      </p>
+      {% endif %}
       {% endwith %}
 
       {% if price_table %}

@@ -214,6 +214,11 @@ def airport_shuttle_suburb(request, region_slug, suburb_slug, service_type='shut
             ]
             cache.set(key, local_reviews, 60 * 60 * 6)
 
+    # 실제 예약 기록: 이 동네 손님은 비행기 몇 시간 전에 픽업했나 (regions/pickup_lead.py).
+    from regions.pickup_lead import as_hours, pickup_lead
+    lead = pickup_lead(region, suburb)
+    pickup_lead_text = {k: as_hours(v) for k, v in lead.items() if v} if lead else {}
+
     service_label = 'Airport Transfer' if service_type == 'transfer' else 'Airport Shuttle'
     service_path = 'airport-transfer' if service_type == 'transfer' else 'airport-shuttle'
     return render(request, 'regions/pages/airport_shuttle_suburb.html', {
@@ -225,6 +230,7 @@ def airport_shuttle_suburb(request, region_slug, suburb_slug, service_type='shut
         # 클릭 없는 서버브 페이지는 noindex, follow (regions/suburb_merge.py, 스위치로 켬).
         'noindex': not is_indexable(region.slug, suburb.slug, service_type),
         'local_reviews': local_reviews,
+        'pickup_lead': pickup_lead_text,
         'current_region': region,
         'service_type': service_type,
         'service_label': service_label,
