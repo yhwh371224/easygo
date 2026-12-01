@@ -27,6 +27,10 @@ urlpatterns = [
     path('sydney_airport_transfer/<slug:suburb>/', RedirectView.as_view(url='/sydney/airport-transfer/%(suburb)s/', permanent=True), name='sydney_airport_transfer_suburb'),
     path('sydney-airport-shuttle/<slug:suburb_slug>/', RedirectView.as_view(url='/sydney/airport-shuttle/%(suburb_slug)s/', permanent=True)),
     path('sydney-airport-transfer/<slug:suburb_slug>/', RedirectView.as_view(url='/sydney/airport-transfer/%(suburb_slug)s/', permanent=True)),
+    # 옛 pillar 주소 — 아직 검색엔진에 남아 있는데 404 였다 (2026-12-02).
+    # 2026-05-03 bc40d9dd 에서 하이픈 → 밑줄 주소로 바꿀 때 빠졌다. 사이트맵의 대표 주소(밑줄)로.
+    path('sydney-airport-shuttle/', RedirectView.as_view(url='/sydney_airport_shuttle/', permanent=True)),
+    path('sydney-airport-transfer/', RedirectView.as_view(url='/sydney_airport_transfer/', permanent=True)),
     path('sydney_airport_shuttle/', views.sydney_airport_shuttle, name='sydney_airport_shuttle'),
     path('sydney_airport_transfer/', views.sydney_airport_transfer, name='sydney_airport_transfer'),
     path('sydney_cruise_transfer/', views.sydney_cruise_transfer, name='sydney_cruise_transfer'),
