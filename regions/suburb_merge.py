@@ -74,9 +74,31 @@ def kept_service(region_slug, suburb_slug):
     """합쳐진 서버브면 남길 페이지 ('shuttle'/'transfer'), 아니면 None (두 페이지 다 유지)."""
     if getattr(settings, 'SUBURB_MERGE_MEL_GC', False) and region_slug in MEL_GC_REGIONS:
         return SHUTTLE
-    if getattr(settings, 'SUBURB_MERGE_SYDNEY_PILOT', False) and region_slug == 'sydney':
-        return SYDNEY_PILOT_KEEP.get(suburb_slug)
+    if region_slug == 'sydney':
+        if getattr(settings, 'SUBURB_MERGE_SYDNEY_ALL', False):
+            # 2026-12-02 사장님 결정: 시범 결과를 기다리지 않고 Sydney 전체를 합친다.
+            # 시범 21곳은 그때 정한 쪽, 나머지는 클릭이 더 많은 쪽 (없으면 shuttle).
+            return (SYDNEY_PILOT_KEEP.get(suburb_slug)
+                    or _sydney_merge_keep().get(suburb_slug, SHUTTLE))
+        if getattr(settings, 'SUBURB_MERGE_SYDNEY_PILOT', False):
+            return SYDNEY_PILOT_KEEP.get(suburb_slug)
     return None
+
+
+# Sydney 전체 합치기 (스위치 SUBURB_MERGE_SYDNEY_ALL): 서버브 slug → 남길 페이지.
+# regions/data/sydney_merge_keep.json — GSC 2026-08-13~11-12 페이지별 클릭이 더 많은 쪽
+# (같으면 shuttle). 클릭 기록이 있는 206곳; 목록에 없는 서버브는 shuttle 을 남긴다.
+_SYDNEY_MERGE_KEEP = None
+
+
+def _sydney_merge_keep():
+    global _SYDNEY_MERGE_KEEP
+    if _SYDNEY_MERGE_KEEP is None:
+        import json
+        from pathlib import Path
+        with open(Path(__file__).resolve().parent / 'data' / 'sydney_merge_keep.json') as f:
+            _SYDNEY_MERGE_KEEP = json.load(f)
+    return _SYDNEY_MERGE_KEEP
 
 
 def suburb_url(region_slug, suburb_slug, service=SHUTTLE):
@@ -119,7 +141,12 @@ def is_indexable(region_slug, suburb_slug, service):
     """이 서버브 페이지를 검색 색인에 남길지. 스위치가 꺼져 있으면 전부 남긴다."""
     if not getattr(settings, 'SUBURB_NOINDEX_THIN', False):
         return True
-    return service in _keep_list().get(region_slug, {}).get(suburb_slug, ())
+    listed = _keep_list().get(region_slug, {}).get(suburb_slug)
+    if not listed:
+        return False
+    # 합쳐진 서버브는 목록에 있으면 남은 한 페이지가 색인된다 (어느 쪽을 남겼든).
+    kept = kept_service(region_slug, suburb_slug)
+    return service == kept if kept else service in listed
 
 
 def local_reviews_on(region_slug, suburb_slug, service):

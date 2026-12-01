@@ -187,3 +187,40 @@ class SuburbNoindexTests(TestCase):
             self.assertEqual(syd.get(slug), [kept], slug)
         for slug in SYDNEY_CONTROL:
             self.assertEqual(syd.get(slug), ['shuttle', 'transfer'], slug)
+
+
+class SydneyMergeAllTests(TestCase):
+    """SUBURB_MERGE_SYDNEY_ALL: Sydney 전체 shuttle/transfer 합치기."""
+
+    def setUp(self):
+        cache.clear()
+        self.syd = region('sydney', 'Sydney')
+        for slug, name in [('hornsby', 'Hornsby'), ('dee-why', 'Dee Why'), ('penrith', 'Penrith'),
+                           ('zzz-nowhere', 'Nowhere')]:
+            RegionSuburb.objects.get_or_create(region=self.syd, slug=slug,
+                                               defaults={'name': name, 'price': 100, 'is_active': True})
+
+    def get(self, url):
+        return self.client.get(url, secure=True)
+
+    @override_settings(SUBURB_MERGE_SYDNEY_ALL=True)
+    def test_every_sydney_suburb_keeps_one_page(self):
+        r = self.get('/sydney/airport-shuttle/hornsby/')       # transfer 클릭이 더 많다
+        self.assertEqual((r.status_code, r['Location']), (301, '/sydney/airport-transfer/hornsby/'))
+        r = self.get('/sydney/airport-transfer/dee-why/')      # shuttle 클릭이 더 많다
+        self.assertEqual((r.status_code, r['Location']), (301, '/sydney/airport-shuttle/dee-why/'))
+        r = self.get('/sydney/airport-transfer/zzz-nowhere/')  # 기록 없음 → shuttle
+        self.assertEqual(r['Location'], '/sydney/airport-shuttle/zzz-nowhere/')
+        r = self.get('/sydney/airport-shuttle/penrith/')       # 시범 그룹은 그때 정한 쪽
+        self.assertEqual(r['Location'], '/sydney/airport-transfer/penrith/')
+        page = self.get('/sydney/airport-transfer/hornsby/')
+        self.assertContains(page, 'Hornsby Airport Shuttle &amp; Transfer Sydney | EasyGo')
+        self.assertEqual(sitemap_services('sydney', 'hornsby'), ('transfer',))
+        self.assertEqual(suburb_url('sydney', 'hornsby', 'shuttle'), '/sydney/airport-transfer/hornsby/')
+
+    @override_settings(SUBURB_MERGE_SYDNEY_ALL=True, SUBURB_NOINDEX_THIN=True)
+    def test_with_noindex_kept_page_is_indexable(self):
+        self.assertNotContains(self.get('/sydney/airport-transfer/hornsby/'), 'noindex')
+        self.assertContains(self.get('/sydney/airport-shuttle/zzz-nowhere/'),
+                            '<meta name="robots" content="noindex, follow">', html=True)
+        self.assertEqual(sitemap_services('sydney', 'zzz-nowhere'), ())

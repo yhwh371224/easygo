@@ -127,6 +127,8 @@ GOOGLE_PLACE_ID = config('GOOGLE_PLACE_ID', default='ChIJgScpoZGnEmsRo1T_fWF7Ato
 # vultr .env 에서 켠다. 합치기와 동네 후기는 같은 날 켜지 않는다 (효과를 구분하려고).
 SUBURB_MERGE_MEL_GC = config('SUBURB_MERGE_MEL_GC', default=False, cast=bool)
 SUBURB_MERGE_SYDNEY_PILOT = config('SUBURB_MERGE_SYDNEY_PILOT', default=False, cast=bool)
+# Sydney 전체 shuttle/transfer 합치기 (2026-12-02, 시범 결과를 기다리지 않음). 켜면 PILOT 보다 우선.
+SUBURB_MERGE_SYDNEY_ALL = config('SUBURB_MERGE_SYDNEY_ALL', default=False, cast=bool)
 SUBURB_LOCAL_REVIEWS = config('SUBURB_LOCAL_REVIEWS', default=False, cast=bool)
 # 클릭 없는 서버브 페이지 noindex — 남길 목록은 regions/data/suburb_index_keep.json.
 SUBURB_NOINDEX_THIN = config('SUBURB_NOINDEX_THIN', default=False, cast=bool)
