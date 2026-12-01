@@ -232,12 +232,13 @@
 
 													{% if post.terminal_pickup_point %}
 														<strong>=== The meeting point ===</strong><br>
-														{% if region_fixed_point %}<strong>📍 {{ post.terminal_pickup_point.terminal.name }} — {{ post.terminal_pickup_point.name }}</strong><br>{% endif %}
+														<strong>📍 {{ post.terminal_pickup_point.terminal.name }} — {{ post.terminal_pickup_point.name }}</strong><br>
 														{% include 'emails/_meeting_point_steps.html' with point=post.terminal_pickup_point %}
 													{% endif %}
 												</td>
 												    </tr>
 												</table>
+												{% comment %} 주황색 연락 안내 박스 — 임시 비활성화 (2026-12-02)
 												<!-- IMPORTANT: contact requirement + responsibility notice (arrival only) -->
 												<p style="Margin:0;font-size:14px;line-height:24px;Margin-top:10px;Margin-bottom:16px;padding:14px;background-color:#fdecea;border:2px solid #d64541;border-radius:6px;">
 													<span style="color:#d64541;font-weight:bold;font-size:15px;">⚠️ Please stay in contact — this is important</span><br><br>
@@ -245,6 +246,7 @@
 													<span style="color:#d64541;font-weight:bold;">📱 You must contact us from the number you gave us{% if contact %} — {{ contact }}{% endif %}.</span> That is the only number your driver has, so please call or message from that number — a call or text from any other number cannot be matched to your booking. If your contact number has changed, please email us straight away.<br><br>
 													We have <strong>no way of knowing exactly when you come out of the terminal</strong>. We can only recognise each other and meet at the right place at the right time if we are <strong>in contact with one another</strong>. If we do not hear from you, <span style="color:#d64541;font-weight:bold;">EasyGo cannot be held responsible</span> for a missed or delayed pickup.
 												</p>
+												{% endcomment %}
 												<p style="Margin:0;font-size:14px;line-height:22px;Margin-bottom:12px;border-bottom: 2px solid #E1E1E1;">
 													If there are any changes, you will be notified by email or SMS<br><br><br></p>
 
@@ -292,12 +294,13 @@
 
 													{% if post.terminal_pickup_point %}
 														<strong>=== The meeting point ===</strong><br>
-														{% if region_fixed_point %}<strong>📍 {{ post.terminal_pickup_point.terminal.name }} — {{ post.terminal_pickup_point.name }}</strong><br>{% endif %}
+														<strong>📍 {{ post.terminal_pickup_point.terminal.name }} — {{ post.terminal_pickup_point.name }}</strong><br>
 														{% include 'emails/_meeting_point_steps.html' with point=post.terminal_pickup_point %}
 													{% endif %}
 												</td>
 												    </tr>
 												</table>
+												{% comment %} 주황색 연락 안내 박스 — 임시 비활성화 (2026-12-02)
 												<!-- IMPORTANT: contact requirement + responsibility notice (arrival only) -->
 												<p style="Margin:0;font-size:14px;line-height:24px;Margin-top:10px;Margin-bottom:16px;padding:14px;background-color:#fdecea;border:2px solid #d64541;border-radius:6px;">
 													<span style="color:#d64541;font-weight:bold;font-size:15px;">⚠️ Please stay in contact — this is important</span><br><br>
@@ -305,6 +308,7 @@
 													<span style="color:#d64541;font-weight:bold;">📱 You must contact us from the number you gave us{% if contact %} — {{ contact }}{% endif %}.</span> That is the only number your driver has, so please call or message from that number — a call or text from any other number cannot be matched to your booking. If your contact number has changed, please email us straight away.<br><br>
 													We have <strong>no way of knowing exactly when you come out of the terminal</strong>. We can only recognise each other and meet at the right place at the right time if we are <strong>in contact with one another</strong>. If we do not hear from you, <span style="color:#d64541;font-weight:bold;">EasyGo cannot be held responsible</span> for a missed or delayed pickup.
 												</p>
+												{% endcomment %}
 												<p style="Margin:0;font-size:14px;line-height:22px;Margin-bottom:12px;border-bottom: 2px solid #E1E1E1;">
 													If there are any changes, you will be notified by email or SMS<br><br><br></p>
 
