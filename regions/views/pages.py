@@ -177,7 +177,7 @@ def airport_shuttle_suburb(request, region_slug, suburb_slug, service_type='shut
         RegionSuburb, region=region, slug=suburb_slug, is_active=True,
     )
     # shuttle/transfer 합치기 (regions/suburb_merge.py, 스위치로 켬): 남긴 페이지가 아니면 301.
-    from regions.suburb_merge import kept_service, local_reviews_on, suburb_url
+    from regions.suburb_merge import is_indexable, kept_service, local_reviews_on, suburb_url
     kept = kept_service(region.slug, suburb.slug)
     if kept and kept != service_type:
         return redirect(suburb_url(region.slug, suburb.slug), permanent=True)
@@ -222,6 +222,8 @@ def airport_shuttle_suburb(request, region_slug, suburb_slug, service_type='shut
         'zone_suburbs': zone_suburbs,
         # 합쳐진 서버브 — 남은 한 페이지가 shuttle·transfer 검색어를 다 받는다.
         'merged': bool(kept),
+        # 클릭 없는 서버브 페이지는 noindex, follow (regions/suburb_merge.py, 스위치로 켬).
+        'noindex': not is_indexable(region.slug, suburb.slug, service_type),
         'local_reviews': local_reviews,
         'current_region': region,
         'service_type': service_type,

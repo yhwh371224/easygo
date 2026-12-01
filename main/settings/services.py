@@ -128,3 +128,5 @@ GOOGLE_PLACE_ID = config('GOOGLE_PLACE_ID', default='ChIJgScpoZGnEmsRo1T_fWF7Ato
 SUBURB_MERGE_MEL_GC = config('SUBURB_MERGE_MEL_GC', default=False, cast=bool)
 SUBURB_MERGE_SYDNEY_PILOT = config('SUBURB_MERGE_SYDNEY_PILOT', default=False, cast=bool)
 SUBURB_LOCAL_REVIEWS = config('SUBURB_LOCAL_REVIEWS', default=False, cast=bool)
+# 클릭 없는 서버브 페이지 noindex — 남길 목록은 regions/data/suburb_index_keep.json.
+SUBURB_NOINDEX_THIN = config('SUBURB_NOINDEX_THIN', default=False, cast=bool)

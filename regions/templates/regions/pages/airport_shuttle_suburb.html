@@ -8,7 +8,8 @@
 {% endblock %}
 
 {% block meta %}
-{% if merged %}
+{% if noindex %}<meta name="robots" content="noindex, follow">
+{% endif %}{% if merged %}
   <meta name="description" content="Airport shuttle and private transfer from {{ suburb.name }}{% if region and region.primary_airport %} to {{ region.primary_airport.name }}{% endif %}. Private door-to-door vehicle, flight tracking included.{% if suburb.from_price %} Fixed price from ${{ suburb.from_price }}.{% endif %} Book online.">
   <meta name="keywords" content="{{ suburb.name }} airport shuttle, {{ suburb.name }} airport transfer{% if region and region.primary_airport %}, {{ suburb.name }} to {{ region.primary_airport.name }}{% endif %}">
 {% elif service_type == 'transfer' %}

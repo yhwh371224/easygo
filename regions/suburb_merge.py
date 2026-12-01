@@ -86,9 +86,40 @@ def suburb_url(region_slug, suburb_slug, service=SHUTTLE):
 
 
 def sitemap_services(region_slug, suburb_slug):
-    """사이트맵에 넣을 서비스들 — 합쳐진 서버브는 남은 하나만."""
+    """사이트맵에 넣을 서비스들 — 합쳐진 서버브는 남은 하나만, noindex 페이지는 뺀다."""
     kept = kept_service(region_slug, suburb_slug)
-    return (kept,) if kept else (SHUTTLE, TRANSFER)
+    services = (kept,) if kept else (SHUTTLE, TRANSFER)
+    return tuple(s for s in services if is_indexable(region_slug, suburb_slug, s))
+
+
+# ── 클릭 없는 서버브 페이지 noindex (스위치 SUBURB_NOINDEX_THIN) ──────────────────
+# 11월 코어 업데이트 뒤 사이트 전체 순위가 떨어졌다 (2026-11-14~). 거의 같은 서버브 페이지가
+# 1,000개 넘게 있어 "대량 템플릿 사이트"로 평가된 것으로 본다. 실제로 클릭이 나는 페이지만
+# 색인에 남기고 나머지는 noindex, follow (페이지는 그대로 열리고 링크도 따라간다).
+#
+# 남길 목록: regions/data/suburb_index_keep.json — GSC 2026-08-13~11-12, 서버브별 클릭 합계
+# (shuttle + transfer) 4회 이상인 서버브(클릭의 82%) + Sydney 시범/비교 그룹 41곳 전부.
+# Sydney 는 클릭이 1회 이상 난 페이지만 (비교 그룹은 두 페이지 다, 시범 그룹은 남긴 쪽).
+# MEL/GC 는 shuttle 페이지 (transfer 는 301). 149곳 200페이지.
+_KEEP = None
+
+
+def _keep_list():
+    global _KEEP
+    if _KEEP is None:
+        import json
+        from pathlib import Path
+        path = Path(__file__).resolve().parent / 'data' / 'suburb_index_keep.json'
+        with open(path) as f:
+            _KEEP = json.load(f)
+    return _KEEP
+
+
+def is_indexable(region_slug, suburb_slug, service):
+    """이 서버브 페이지를 검색 색인에 남길지. 스위치가 꺼져 있으면 전부 남긴다."""
+    if not getattr(settings, 'SUBURB_NOINDEX_THIN', False):
+        return True
+    return service in _keep_list().get(region_slug, {}).get(suburb_slug, ())
 
 
 def local_reviews_on(region_slug, suburb_slug, service):

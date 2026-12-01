@@ -142,3 +142,48 @@ class ServicePageReviewsTests(TestCase):
         self.assertIn('Review by Cruise Guest', shuttle)            # 최신 5개
         self.assertNotIn('Review by Cruise Guest', transfer)        # transfer 는 다음 5개
         self.assertIn('Review by Person 3', transfer)
+
+
+class SuburbNoindexTests(TestCase):
+    """SUBURB_NOINDEX_THIN: 클릭 없는 서버브 페이지는 noindex, follow + 사이트맵에서 뺀다."""
+
+    def setUp(self):
+        cache.clear()
+        self.syd = region('sydney', 'Sydney')
+        for slug, name in [('hornsby', 'Hornsby'), ('penrith', 'Penrith'), ('zzz-nowhere', 'Nowhere')]:
+            RegionSuburb.objects.get_or_create(region=self.syd, slug=slug,
+                                               defaults={'name': name, 'price': 100, 'is_active': True})
+
+    def get(self, url):
+        return self.client.get(url, secure=True)
+
+    def test_off_by_default(self):
+        page = self.get('/sydney/airport-shuttle/zzz-nowhere/')
+        self.assertNotContains(page, 'noindex')
+        self.assertEqual(sitemap_services('sydney', 'zzz-nowhere'), ('shuttle', 'transfer'))
+
+    @override_settings(SUBURB_NOINDEX_THIN=True)
+    def test_unlisted_suburb_is_noindexed_and_left_out_of_sitemap(self):
+        page = self.get('/sydney/airport-shuttle/zzz-nowhere/')
+        self.assertEqual(page.status_code, 200)
+        self.assertContains(page, '<meta name="robots" content="noindex, follow">', html=True)
+        self.assertEqual(sitemap_services('sydney', 'zzz-nowhere'), ())
+
+    @override_settings(SUBURB_NOINDEX_THIN=True)
+    def test_listed_suburb_stays_indexable(self):
+        for url in ['/sydney/airport-shuttle/hornsby/', '/sydney/airport-transfer/hornsby/']:  # 비교 그룹
+            self.assertNotContains(self.get(url), 'noindex', msg_prefix=url)
+        self.assertEqual(sitemap_services('sydney', 'hornsby'), ('shuttle', 'transfer'))
+
+    @override_settings(SUBURB_NOINDEX_THIN=True, SUBURB_MERGE_SYDNEY_PILOT=True)
+    def test_pilot_keeps_only_merged_page(self):
+        self.assertNotContains(self.get('/sydney/airport-transfer/penrith/'), 'noindex')
+        self.assertEqual(sitemap_services('sydney', 'penrith'), ('transfer',))
+
+    def test_keep_list_covers_every_pilot_and_control_suburb(self):
+        from regions.suburb_merge import SYDNEY_CONTROL, SYDNEY_PILOT_KEEP, _keep_list
+        syd = _keep_list()['sydney']
+        for slug, kept in SYDNEY_PILOT_KEEP.items():
+            self.assertEqual(syd.get(slug), [kept], slug)
+        for slug in SYDNEY_CONTROL:
+            self.assertEqual(syd.get(slug), ['shuttle', 'transfer'], slug)

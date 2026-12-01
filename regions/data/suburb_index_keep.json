@@ -1,0 +1,506 @@
+{
+ "gold-coast": {
+  "biggera-waters": [
+   "shuttle"
+  ],
+  "broadbeach": [
+   "shuttle"
+  ],
+  "burleigh-heads": [
+   "shuttle"
+  ],
+  "canungra": [
+   "shuttle"
+  ],
+  "coombabah": [
+   "shuttle"
+  ],
+  "coomera": [
+   "shuttle"
+  ],
+  "hope-island": [
+   "shuttle"
+  ],
+  "labrador": [
+   "shuttle"
+  ],
+  "main-beach": [
+   "shuttle"
+  ],
+  "paradise-point": [
+   "shuttle"
+  ],
+  "pimpama": [
+   "shuttle"
+  ],
+  "robina": [
+   "shuttle"
+  ],
+  "surfers-paradise": [
+   "shuttle"
+  ],
+  "tamborine-mountain": [
+   "shuttle"
+  ],
+  "upper-coomera": [
+   "shuttle"
+  ]
+ },
+ "melbourne": {
+  "beaumaris": [
+   "shuttle"
+  ],
+  "bentleigh-east": [
+   "shuttle"
+  ],
+  "boronia": [
+   "shuttle"
+  ],
+  "brunswick": [
+   "shuttle"
+  ],
+  "burwood": [
+   "shuttle"
+  ],
+  "clayton": [
+   "shuttle"
+  ],
+  "craigieburn": [
+   "shuttle"
+  ],
+  "croydon": [
+   "shuttle"
+  ],
+  "croydon-south": [
+   "shuttle"
+  ],
+  "dandenong": [
+   "shuttle"
+  ],
+  "dingley-village": [
+   "shuttle"
+  ],
+  "frankston": [
+   "shuttle"
+  ],
+  "geelong": [
+   "shuttle"
+  ],
+  "glen-waverley": [
+   "shuttle"
+  ],
+  "hampton": [
+   "shuttle"
+  ],
+  "hoppers-crossing": [
+   "shuttle"
+  ],
+  "keysborough": [
+   "shuttle"
+  ],
+  "lilydale": [
+   "shuttle"
+  ],
+  "mernda": [
+   "shuttle"
+  ],
+  "mooroolbark": [
+   "shuttle"
+  ],
+  "noble-park": [
+   "shuttle"
+  ],
+  "oakleigh": [
+   "shuttle"
+  ],
+  "point-cook": [
+   "shuttle"
+  ],
+  "ringwood": [
+   "shuttle"
+  ],
+  "rowville": [
+   "shuttle"
+  ],
+  "sandringham": [
+   "shuttle"
+  ],
+  "south-morang": [
+   "shuttle"
+  ],
+  "southbank": [
+   "shuttle"
+  ],
+  "springvale": [
+   "shuttle"
+  ],
+  "st-kilda": [
+   "shuttle"
+  ],
+  "tarneit": [
+   "shuttle"
+  ],
+  "tullamarine": [
+   "shuttle"
+  ],
+  "warrandyte": [
+   "shuttle"
+  ],
+  "werribee": [
+   "shuttle"
+  ],
+  "williams-landing": [
+   "shuttle"
+  ],
+  "wyndham-vale": [
+   "shuttle"
+  ]
+ },
+ "sydney": {
+  "artarmon": [
+   "shuttle"
+  ],
+  "asquith": [
+   "shuttle",
+   "transfer"
+  ],
+  "auburn": [
+   "shuttle",
+   "transfer"
+  ],
+  "balgowlah": [
+   "shuttle",
+   "transfer"
+  ],
+  "balmain": [
+   "transfer"
+  ],
+  "bankstown": [
+   "shuttle",
+   "transfer"
+  ],
+  "baulkham-hills": [
+   "shuttle",
+   "transfer"
+  ],
+  "beecroft": [
+   "shuttle"
+  ],
+  "bella-vista": [
+   "transfer"
+  ],
+  "belmore": [
+   "shuttle"
+  ],
+  "berowra": [
+   "transfer"
+  ],
+  "blacktown": [
+   "shuttle",
+   "transfer"
+  ],
+  "bondi-beach": [
+   "shuttle",
+   "transfer"
+  ],
+  "bondi-junction": [
+   "shuttle"
+  ],
+  "box-hill": [
+   "shuttle"
+  ],
+  "carlingford": [
+   "shuttle",
+   "transfer"
+  ],
+  "castle-hill": [
+   "transfer"
+  ],
+  "chatswood": [
+   "transfer"
+  ],
+  "cherrybrook": [
+   "shuttle"
+  ],
+  "chester-hill": [
+   "shuttle",
+   "transfer"
+  ],
+  "colebee": [
+   "shuttle"
+  ],
+  "colyton": [
+   "shuttle",
+   "transfer"
+  ],
+  "coogee": [
+   "shuttle"
+  ],
+  "cremorne": [
+   "shuttle"
+  ],
+  "dee-why": [
+   "shuttle",
+   "transfer"
+  ],
+  "doonside": [
+   "shuttle",
+   "transfer"
+  ],
+  "drummoyne": [
+   "shuttle",
+   "transfer"
+  ],
+  "dundas": [
+   "shuttle"
+  ],
+  "dural": [
+   "shuttle",
+   "transfer"
+  ],
+  "eastwood": [
+   "transfer"
+  ],
+  "emu-plains": [
+   "shuttle",
+   "transfer"
+  ],
+  "epping": [
+   "shuttle",
+   "transfer"
+  ],
+  "five-dock": [
+   "transfer"
+  ],
+  "frenchs-forest": [
+   "shuttle",
+   "transfer"
+  ],
+  "galston": [
+   "shuttle",
+   "transfer"
+  ],
+  "gladesville": [
+   "shuttle",
+   "transfer"
+  ],
+  "glenmore-park": [
+   "transfer"
+  ],
+  "glenorie": [
+   "shuttle"
+  ],
+  "glenwood": [
+   "shuttle",
+   "transfer"
+  ],
+  "greystanes": [
+   "shuttle"
+  ],
+  "guildford": [
+   "shuttle"
+  ],
+  "haymarket": [
+   "transfer"
+  ],
+  "hornsby": [
+   "shuttle",
+   "transfer"
+  ],
+  "jordan-springs": [
+   "shuttle",
+   "transfer"
+  ],
+  "kellyville": [
+   "transfer"
+  ],
+  "killara": [
+   "shuttle"
+  ],
+  "kings-langley": [
+   "shuttle",
+   "transfer"
+  ],
+  "lane-cove": [
+   "transfer"
+  ],
+  "lindfield": [
+   "transfer"
+  ],
+  "londonderry": [
+   "shuttle"
+  ],
+  "macquarie-park": [
+   "shuttle",
+   "transfer"
+  ],
+  "manly": [
+   "transfer"
+  ],
+  "marrickville": [
+   "shuttle",
+   "transfer"
+  ],
+  "marsden-park": [
+   "transfer"
+  ],
+  "marsfield": [
+   "shuttle",
+   "transfer"
+  ],
+  "mascot": [
+   "shuttle",
+   "transfer"
+  ],
+  "merrylands": [
+   "transfer"
+  ],
+  "mona-vale": [
+   "transfer"
+  ],
+  "mosman": [
+   "shuttle"
+  ],
+  "mt-druitt": [
+   "shuttle",
+   "transfer"
+  ],
+  "narrabeen": [
+   "shuttle"
+  ],
+  "normanhurst": [
+   "shuttle",
+   "transfer"
+  ],
+  "north-kellyville": [
+   "shuttle"
+  ],
+  "north-sydney": [
+   "shuttle",
+   "transfer"
+  ],
+  "northmead": [
+   "shuttle",
+   "transfer"
+  ],
+  "olympic-park": [
+   "shuttle",
+   "transfer"
+  ],
+  "parramatta": [
+   "shuttle",
+   "transfer"
+  ],
+  "pendle-hill": [
+   "shuttle",
+   "transfer"
+  ],
+  "pennant-hills": [
+   "shuttle",
+   "transfer"
+  ],
+  "penrith": [
+   "transfer"
+  ],
+  "pymble": [
+   "shuttle",
+   "transfer"
+  ],
+  "pyrmont": [
+   "shuttle"
+  ],
+  "quakers-hill": [
+   "shuttle",
+   "transfer"
+  ],
+  "revesby": [
+   "shuttle",
+   "transfer"
+  ],
+  "rhodes": [
+   "shuttle",
+   "transfer"
+  ],
+  "richmond": [
+   "shuttle",
+   "transfer"
+  ],
+  "rooty-hill": [
+   "shuttle",
+   "transfer"
+  ],
+  "rouse-hill": [
+   "transfer"
+  ],
+  "ryde": [
+   "shuttle",
+   "transfer"
+  ],
+  "schofields": [
+   "shuttle",
+   "transfer"
+  ],
+  "seven-hills": [
+   "shuttle",
+   "transfer"
+  ],
+  "st-clair": [
+   "transfer"
+  ],
+  "st-ives": [
+   "transfer"
+  ],
+  "st-marys": [
+   "shuttle"
+  ],
+  "stanhope-gardens": [
+   "shuttle"
+  ],
+  "strathfield": [
+   "shuttle",
+   "transfer"
+  ],
+  "surry-hills": [
+   "shuttle"
+  ],
+  "the-ponds": [
+   "shuttle",
+   "transfer"
+  ],
+  "thornleigh": [
+   "shuttle"
+  ],
+  "toongabbie": [
+   "transfer"
+  ],
+  "turramurra": [
+   "shuttle",
+   "transfer"
+  ],
+  "wahroonga": [
+   "shuttle",
+   "transfer"
+  ],
+  "wentworthville": [
+   "shuttle",
+   "transfer"
+  ],
+  "werrington": [
+   "shuttle",
+   "transfer"
+  ],
+  "west-pennant-hills": [
+   "shuttle"
+  ],
+  "westleigh": [
+   "shuttle"
+  ],
+  "westmead": [
+   "shuttle",
+   "transfer"
+  ],
+  "woollahra": [
+   "shuttle"
+  ]
+ }
+}
