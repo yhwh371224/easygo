@@ -278,11 +278,11 @@
 
       {% with airport_name=region.primary_airport.name|default:"the airport" %}
       <h3 class="h5 fw-semibold mt-4 mb-2">Getting from {{ suburb.name }} to {{ airport_name }}</h3>
-      {% if suburb.distance_km or suburb.drive_minutes or suburb.route_summary %}
+      {% if suburb.distance_km or suburb.drive_minutes %}
       <ul>
         {% if suburb.distance_km %}<li><strong>Distance:</strong> about {{ suburb.distance_km|floatformat:0 }} km by road</li>{% endif %}
         {% if suburb.drive_minutes %}<li><strong>Drive time:</strong> around {{ suburb.drive_minutes }} minutes outside peak hours{% if suburb.drive_minutes_peak and suburb.drive_minutes_peak > suburb.drive_minutes %}, closer to {{ suburb.drive_minutes_peak }} minutes in the weekday morning rush{% endif %}</li>{% endif %}
-        {% if suburb.route_summary %}<li><strong>Usual route:</strong> via {{ suburb.route_summary }}</li>{% endif %}
+        {# route_summary (Google 자동 경로) 는 숨김 — 2026-12-02 사장님 확인: North Shore 가 M8/Burns Bay Road 로 나오는 등 실제 기사 동선과 다르다. #}
       </ul>
       {% endif %}
       <p>

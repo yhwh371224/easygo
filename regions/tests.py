@@ -419,7 +419,7 @@ class AirportShuttleSuburbViewTests(TestCase):
         html = self._get().content.decode()
         self.assertIn('around 38 minutes outside peak hours', html)
         self.assertIn('closer to 55 minutes', html)
-        self.assertIn('via M1 and Southern Cross Drive', html)
+        self.assertNotIn('M1 and Southern Cross Drive', html)  # 자동 경로는 숨김 (2026-12-02)
         self.assertIn('How long is the drive from Chatswood', html)
 
     def test_route_facts_hidden_when_empty(self):
