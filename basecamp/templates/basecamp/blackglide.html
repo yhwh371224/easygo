@@ -4,43 +4,90 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Black Glide Sydney | Luxury Airport Transfers & Chauffeur Service</title>
-<meta name="description" content="Sydney's premier luxury chauffeur service. Airport transfers, corporate hire, weddings & tours. Instant online booking. Available 24/7 across Greater Sydney.">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{% static 'basecamp/css/blackglide.css' %}">
+<title>Sydney Chauffeur, Hotel &amp; Airport Transfers | BlackGlide</title>
+<meta name="description" content="Luxury chauffeur service in Sydney. Hotel transfers, Sydney Airport transfers and corporate cars, with lobby pickup and fixed prices. Instant quotes 24/7.">
+<link rel="canonical" href="https://blackglide.com.au/">
+<meta property="og:title" content="Sydney Chauffeur, Hotel &amp; Airport Transfers | BlackGlide">
+<meta property="og:description" content="Luxury chauffeur service in Sydney. Hotel transfers, Sydney Airport transfers and corporate cars, with lobby pickup and fixed prices. Instant quotes 24/7.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BlackGlide">
+<script>
+  // Night mode: the choice is shared with the rest of the site through
+  // localStorage "theme" (see templates/base.html). Set before CSS loads so
+  // the page doesn't flash.
+  try { if (localStorage.getItem('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="{% static 'basecamp/blackglide/favicon.svg' %}">
+<link rel="apple-touch-icon" href="{% static 'basecamp/blackglide/apple-touch-icon.png' %}">
+<link rel="stylesheet" href="{% static 'basecamp/blackglide/flatpickr.min.css' %}">
+<link rel="stylesheet" href="{% static 'basecamp/blackglide/flatpickr-theme.css' %}">
+<link rel="stylesheet" href="{% static 'basecamp/blackglide/blackglide.css' %}">
+<!-- Google tag (gtag.js) -->
+{% if GOOGLE_ANALYTICS_ID %}<script async src="https://www.googletagmanager.com/gtag/js?id={{ GOOGLE_ANALYTICS_ID }}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ GOOGLE_ANALYTICS_ID }}');</script>{% endif %}
 </head>
 <body>
 
 <!-- ── NAVIGATION ── -->
 <nav>
-  <a href="https://blackglide.com.au/" class="logo">Black <span>Glide</span></a>
-  <ul class="nav-links">
-    <li><a href="#services">Services</a></li>
-    <li><a href="#fleet">Fleet</a></li>
-    <li><a href="#coverage">Sydney</a></li>
-    <li><a href="#reviews">Reviews</a></li>
-    <li><a href="#contact">Contact</a></li>
+  <a href="https://blackglide.com.au/" class="logo" aria-label="BlackGlide">Black<span>Glide</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="https://blackglide.com.au/" aria-current="page">Home</a></li>
+    <li class="nav-dd">
+      <button type="button" class="nav-dd-btn" id="servicesBtn" aria-expanded="false" aria-controls="servicesMenu">Services</button>
+      <ul class="nav-dd-menu" id="servicesMenu" aria-labelledby="servicesBtn">
+        <li><a href="https://blackglide.com.au/sydney-airport-transfers/">Airport Transfers</a></li>
+        <li><a href="https://blackglide.com.au/hotel-transfers-sydney/">Hotel Transfers</a></li>
+        <li><a href="https://blackglide.com.au/corporate-chauffeur-sydney/">Corporate Chauffeur</a></li>
+        <li><a href="#services">All Services</a></li>
+      </ul>
+    </li>
+    <li class="nav-dd">
+      <button type="button" class="nav-dd-btn" id="aboutBtn" aria-expanded="false" aria-controls="aboutMenu">About</button>
+      <ul class="nav-dd-menu" id="aboutMenu" aria-labelledby="aboutBtn">
+        <li><a href="https://blackglide.com.au/about/">About Us</a></li>
+        <li><a href="https://blackglide.com.au/reviews/">Reviews</a></li>
+      </ul>
+    </li>
+    <li class="nav-dd">
+      <button type="button" class="nav-dd-btn" id="citiesBtn" aria-expanded="false" aria-controls="citiesMenu">Cities</button>
+      <ul class="nav-dd-menu" id="citiesMenu" aria-labelledby="citiesBtn">
+        <li><a href="https://blackglide.com.au/sydney/">Sydney</a></li>
+        <li><a href="https://blackglide.com.au/melbourne/">Melbourne</a></li>
+        <li><a href="https://blackglide.com.au/gold-coast/">Gold Coast</a></li>
+        <li><a href="https://blackglide.com.au/brisbane/">Brisbane</a></li>
+      </ul>
+    </li>
+    <li><a href="https://blackglide.com.au/articles/blog/">Blog</a></li>
+    <li><a href="https://blackglide.com.au/contact/">Contact</a></li>
   </ul>
   <div style="display:flex;align-items:center;gap:1.5rem;">
-    {% comment %} <div class="nav-phone">📞 <strong>(02) 9XXX XXXX</strong></div> {% endcomment %}
-    <a href="https://blackglide.com.au/inquiry/" class="nav-cta">Book Now</a>
+    
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Night mode" aria-pressed="false" title="Day / night mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+    <a href="#booking" class="nav-cta">Book Now</a>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
+
 <!-- ── HERO ── -->
 <div class="hero">
-  <div class="hero-img" id="heroImg" style="background-image:url('{% static "basecamp/images/hero-bg.webp" %}')"></div>
+  <div class="hero-img" id="heroImg" style="background-image:url('{% static 'basecamp/blackglide/hero-bg.webp' %}')"></div>
   <div class="hero-bg"></div>
   <div class="hero-bg2"></div>
   <div class="vline vl-l"></div>
   <div class="vline vl-r"></div>
   <div class="hero-content">
-    <div class="eyebrow">Sydney's Premier Chauffeur Service</div>
-    <h1>Arrive in<br><em>Black Glide</em><br>Style</h1>
-    <p class="hero-sub">Luxury chauffeur-driven transfers across Greater Sydney — airport, corporate, weddings & tours. Available 24/7.</p>
+    <div class="eyebrow">Arrive in BlackGlide Style</div>
+    <h1>Sydney Chauffeur, Hotel &amp;<br><em>Airport Transfers</em></h1>
+    <p class="hero-sub">Executive chauffeurs across Sydney — hotels, the CBD, the North Shore and Sydney Airport — for business travel, hotel transfers and corporate accounts. Also in Melbourne, Brisbane and the Gold Coast. Available 24/7.</p>
     <div class="hero-btns">
       <a href="#booking" class="btn-gold">Get Instant Quote</a>
-      <a href="https://blackglide.com.au/properties/" class="btn-line">View Our Fleet</a>
+      <a href="#fleet" class="btn-line">View Our Fleet</a>
     </div>
   </div>
   <div class="scroll-hint">
@@ -64,11 +111,11 @@
       <div class="bform-grid">
         <div class="bf-group">
           <div class="bf-label">Pickup Location</div>
-          <input class="bf-input" id="ap-from" type="text" placeholder="Sydney Airport (SYD) or Address">
+          <input class="bf-input" id="ap-from" type="text" data-places-autocomplete placeholder="Airport (SYD · MEL · BNE · OOL) or Address">
         </div>
         <div class="bf-group">
           <div class="bf-label">Destination</div>
-          <input class="bf-input" id="ap-to" type="text" placeholder="Hotel, Suburb or Address">
+          <input class="bf-input" id="ap-to" type="text" data-places-autocomplete placeholder="Hotel, Suburb or Address">
         </div>
         <div class="bf-group">
           <div class="bf-label">Passengers</div>
@@ -85,28 +132,9 @@
         </div>
         <div class="bf-group">
           <div class="bf-label">Date & Time</div>
-          <input class="bf-input" id="ap-date" type="datetime-local">
+          <input class="bf-input date-picker" id="ap-date" type="text" placeholder="Choose date & time" data-datepicker-options="{&quot;altInput&quot;: true, &quot;altFormat&quot;: &quot;F j, Y h:i K&quot;, &quot;dateFormat&quot;: &quot;Y-m-d H:i&quot;, &quot;enableTime&quot;: true}">
         </div>
         <button class="bf-submit" onclick="calcPrice('airport')">Calculate Price →</button>
-      </div>
-      <div class="price-result" id="price-airport">
-        <div class="price-result-inner">
-          <div>
-            <div class="price-label">Estimated Fare</div>
-            <div class="price-amount" id="pa-amount">$0</div>
-            <div class="price-note">Includes all tolls · GST inclusive · No hidden fees</div>
-          </div>
-          <div class="price-details">
-            <div class="pd-item"><strong id="pa-vehicle">—</strong>Vehicle</div>
-            <div class="pd-item"><strong id="pa-dist">—</strong>Est. Distance</div>
-            <div class="pd-item"><strong id="pa-time">—</strong>Est. Duration</div>
-            <div class="pd-item"><strong>60 min</strong>Free Wait Time</div>
-          </div>
-          <div class="price-actions">
-            <button class="btn-gold" onclick="bookOnline('airport')">Book This Journey</button>
-            <button class="btn-line" onclick="callUs()">Call to Book</button>
-          </div>
-        </div>
       </div>
     </div>
 
@@ -115,7 +143,7 @@
       <div class="bform-grid-3">
         <div class="bf-group">
           <div class="bf-label">Pickup Location</div>
-          <input class="bf-input" id="hr-from" type="text" placeholder="Sydney CBD or Address">
+          <input class="bf-input" id="hr-from" type="text" data-places-autocomplete placeholder="CBD, Hotel or Address">
         </div>
         <div class="bf-group">
           <div class="bf-label">Passengers</div>
@@ -144,24 +172,6 @@
         </div>
         <button class="bf-submit" onclick="calcPrice('hourly')">Calculate Price →</button>
       </div>
-      <div class="price-result" id="price-hourly">
-        <div class="price-result-inner">
-          <div>
-            <div class="price-label">Estimated Fare</div>
-            <div class="price-amount" id="ph-amount">$0</div>
-            <div class="price-note">Includes fuel & GST · Minimum 2 hours</div>
-          </div>
-          <div class="price-details">
-            <div class="pd-item"><strong id="ph-vehicle">—</strong>Vehicle</div>
-            <div class="pd-item"><strong id="ph-hours">—</strong>Duration</div>
-            <div class="pd-item"><strong id="ph-rate">—</strong>Hourly Rate</div>
-          </div>
-          <div class="price-actions">
-            <button class="btn-gold" onclick="bookOnline('hourly')">Book This Journey</button>
-            <button class="btn-line" onclick="callUs()">Call to Book</button>
-          </div>
-        </div>
-      </div>
     </div>
 
     <!-- WEDDING TAB -->
@@ -169,7 +179,7 @@
       <div class="bform-grid">
         <div class="bf-group">
           <div class="bf-label">Venue / Location</div>
-          <input class="bf-input" id="wd-loc" type="text" placeholder="Ceremony or Reception Venue">
+          <input class="bf-input" id="wd-loc" type="text" data-places-autocomplete placeholder="Ceremony or Reception Venue">
         </div>
         <div class="bf-group">
           <div class="bf-label">Passengers</div>
@@ -186,7 +196,7 @@
         </div>
         <div class="bf-group">
           <div class="bf-label">Wedding Date</div>
-          <input class="bf-input" id="wd-date" type="date">
+          <input class="bf-input date-picker" id="wd-date" type="date" placeholder="Choose date" data-datepicker-options="{&quot;altInput&quot;: true, &quot;altFormat&quot;: &quot;F j, Y&quot;, &quot;dateFormat&quot;: &quot;Y-m-d&quot;}">
         </div>
         <div class="bf-group">
           <div class="bf-label">Hours Required</div>
@@ -199,23 +209,6 @@
           </select>
         </div>
         <button class="bf-submit" onclick="calcPrice('wedding')">Get Wedding Quote →</button>
-      </div>
-      <div class="price-result" id="price-wedding">
-        <div class="price-result-inner">
-          <div>
-            <div class="price-label">Wedding Package From</div>
-            <div class="price-amount" id="pw-amount">$0</div>
-            <div class="price-note">Includes ribbon decoration, champagne & red carpet</div>
-          </div>
-          <div class="price-details">
-            <div class="pd-item"><strong id="pw-vehicle">—</strong>Vehicle</div>
-            <div class="pd-item"><strong id="pw-hours">—</strong>Duration</div>
-          </div>
-          <div class="price-actions">
-            <button class="btn-gold" onclick="bookOnline('wedding')">Book Wedding Package</button>
-            <button class="btn-line" onclick="callUs()">Speak to Us</button>
-          </div>
-        </div>
       </div>
     </div>
 
@@ -255,72 +248,81 @@
           </div>
           <div class="price-actions">
             <button class="btn-gold" onclick="bookOnline('corporate')">Apply for Account</button>
-            <button class="btn-line" onclick="callUs()">Speak to Our Team</button>
+            <a class="btn-line" href="mailto:info@blackglide.com.au?subject=Corporate%20Account%20Enquiry">Email Our Team</a>
           </div>
         </div>
       </div>
     </div>
 
+    <p class="bf-rebook">Booked with us before? <a href="https://blackglide.com.au/rebook/">Quick Rebook →</a></p>
+
   </div>
 </div>
 
-<!-- ── STATS ── -->
-<div class="stats">
-  <div class="stat"><div class="stat-n">10+</div><div class="stat-l">Years in Sydney</div></div>
-  <div class="stat"><div class="stat-n">30K+</div><div class="stat-l">Journeys Completed</div></div>
-  <div class="stat"><div class="stat-n">4.9★</div><div class="stat-l">Google Rating</div></div>
-  <div class="stat"><div class="stat-n">24/7</div><div class="stat-l">Always Available</div></div>
-  <div class="stat"><div class="stat-n">$0</div><div class="stat-l">Hidden Fees</div></div>
+
+<div class="survey-wrap">
+  <a class="survey-banner" href="https://blackglide.com.au/search-survey/" rel="nofollow">
+    <span class="survey-banner__icon" aria-hidden="true">💬</span>
+    <span class="survey-banner__text">
+      <b>Got 5 minutes?</b> Tell us how you found our website — your feedback
+      helps us make booking easier for everyone.
+    </span>
+    <span class="survey-banner__cta">Take the survey &rarr;</span>
+  </a>
 </div>
+
+
+<!-- ── STATS ── -->
+
 
 <!-- ── SERVICES ── -->
 <div class="svc-wrap" id="services">
 <div class="sec">
-  <div class="sec-eye">What We Offer</div>
-  <h2>Every Occasion,<br><em>Perfectly Served</em></h2>
-  <p class="sec-desc">From Sydney Airport arrivals to Hunter Valley day tours — tailored luxury for every journey.</p>
+  <div class="sec-eye">Corporate · Hotel · City</div>
+  <h2>Corporate &amp; Hotel<br><em>Chauffeur Service</em></h2>
+  <p class="sec-desc">Built for business travel in Sydney, Melbourne, Brisbane and the Gold Coast — executive cars for CBD meetings, hotel guest transfers and corporate accounts, plus airport and cruise transfers.</p>
   <div class="svc-grid">
     <div class="svc">
-      <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M20 7H4C3 7 2 8 2 9v6c0 1 1 2 2 2h16c1 0 2-1 2-2V9c0-1-1-2-2-2z"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg></div>
-      <div class="svc-title">Airport Transfers</div>
-      <div class="svc-desc">Sydney Airport (SYD) pickups and drop-offs with real-time flight monitoring, 60-minute complimentary wait, and meet-and-greet in arrivals.</div>
-      <div class="svc-price">From $95 · All terminals covered</div>
-      <button class="svc-link" onclick="switchTab('airport');document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Get Instant Quote →</button>
-    </div>
-    <div class="svc">
       <div class="svc-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="1"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
-      <div class="svc-title">Corporate & Executive</div>
-      <div class="svc-desc">Discreet transfers for CBD executives, board members and visiting VIPs. On-account monthly billing available with dedicated account manager.</div>
-      <div class="svc-price">From $95 · Priority dispatch</div>
+      <h3 class="svc-title"><a href="https://blackglide.com.au/corporate-chauffeur-sydney/">Corporate Chauffeur Service</a></h3>
+      <div class="svc-desc">Discreet cars for CBD executives, board members and visiting clients in all four cities. Corporate accounts with monthly invoicing, priority dispatch and a dedicated account manager.</div>
+      <div class="svc-price">From $95 per hour · Priority dispatch</div>
       <button class="svc-link" onclick="switchTab('corporate');document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Get Corporate Rate →</button>
     </div>
     <div class="svc">
-      <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2z"/></svg></div>
-      <div class="svc-title">Weddings & Events</div>
-      <div class="svc-desc">Ribbon-dressed vehicles, champagne on arrival, red carpet service, and white-glove coordination for your Sydney wedding or gala.</div>
-      <div class="svc-price">From $280 · Packages available</div>
-      <button class="svc-link" onclick="switchTab('wedding');document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Get Wedding Quote →</button>
+      <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M3 21V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v16"/><path d="M1 21h22"/><path d="M9 21v-4h6v4"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2"/></svg></div>
+      <h3 class="svc-title"><a href="https://blackglide.com.au/hotel-transfers-sydney/">Hotel Transfers</a></h3>
+      <div class="svc-desc">Hotel-to-airport and airport-to-hotel transfers for guests in the Sydney, Melbourne and Brisbane CBDs and Gold Coast resorts. Concierge desks can book on a guest's behalf.</div>
+      <div class="svc-price">From $95 per transfer · Lobby pickup</div>
+      <button class="svc-link" onclick="switchTab('airport');document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Get Hotel Transfer Quote →</button>
+    </div>
+    <div class="svc">
+      <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M20 7H4C3 7 2 8 2 9v6c0 1 1 2 2 2h16c1 0 2-1 2-2V9c0-1-1-2-2-2z"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg></div>
+      <h3 class="svc-title"><a href="https://blackglide.com.au/sydney-airport-transfers/">Airport Transfers</a></h3>
+      <div class="svc-desc">Sydney (SYD), Melbourne (MEL), Brisbane (BNE) and Gold Coast (OOL) airport pickups and drop-offs with real-time flight monitoring, 60-minute complimentary wait, and meet-and-greet in arrivals.</div>
+      <div class="svc-price">From $95 per transfer · 4 airports covered</div>
+      <button class="svc-link" onclick="switchTab('airport');document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Get Instant Quote →</button>
     </div>
     <div class="svc">
       <div class="svc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-      <div class="svc-title">Hourly Hire</div>
-      <div class="svc-desc">Retain your chauffeur for as long as needed. Ideal for shopping, multi-stop business days, or exploring Sydney at your own pace.</div>
-      <div class="svc-price">From $95/hr · 2 hour minimum</div>
+      <h3 class="svc-title">City &amp; Hourly Hire</h3>
+      <div class="svc-desc">Retain your chauffeur for as long as needed — back-to-back CBD meetings, roadshows, client lunches or an evening out from your hotel.</div>
+      <div class="svc-price">From $95 per hour · 2-hour minimum</div>
       <button class="svc-link" onclick="switchTab('hourly');document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book By the Hour →</button>
     </div>
     <div class="svc">
-      <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
-      <div class="svc-title">Winery & Day Tours</div>
-      <div class="svc-desc">Hunter Valley wine tours, Blue Mountains escapes, and Southern Highlands day journeys in ultimate comfort from Sydney.</div>
-      <div class="svc-price">From $580 · Full day packages</div>
-      <a class="svc-link" href="https://blackglide.com.au/inquiry/">Enquire Now →</a>
+      <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <h3 class="svc-title">Conferences &amp; Groups</h3>
+      <div class="svc-desc">Coordinated fleet logistics for groups up to 50 — conference delegates, corporate roadshows, hotel-to-venue shuttles and company functions.</div>
+      <div class="svc-price">From $155 per transfer · Fleet coordination</div>
+      <a class="svc-link" href="#contact" onclick="bookOnline('group');return false;">Get Group Quote →</a>
     </div>
     <div class="svc">
-      <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-      <div class="svc-title">Group Transfers</div>
-      <div class="svc-desc">Coordinated fleet logistics for groups up to 50. Corporate roadshows, sporting events, cruise terminals, and private Sydney Harbour functions.</div>
-      <div class="svc-price">From $155 · Fleet coordination</div>
-      <a class="svc-link" href="https://blackglide.com.au/inquiry/">Get Group Quote →</a>
+      <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M2 20c2 1 4 1 6 0s4-1 6 0 4 1 6 0"/><path d="M4 17l-1-5h18l-1 5"/><path d="M6 12V8h12v4"/><path d="M10 8V5h4v3"/></svg></div>
+      <h3 class="svc-title">Cruise Terminal Transfers</h3>
+      <div class="svc-desc">Smooth pickups and drop-offs at Sydney's Overseas Passenger Terminal and White Bay, Melbourne's Station Pier and Brisbane International Cruise Terminal, with luggage handled from kerb to cabin queue.</div>
+      <div class="svc-price">From $95 per transfer · All major terminals</div>
+      <a class="svc-link" href="#contact" onclick="bookOnline('cruise');return false;">Book a Cruise Transfer →</a>
     </div>
   </div>
 </div>
@@ -329,7 +331,7 @@
 <!-- ── WHY US ── -->
 <div class="why-wrap">
 <div class="sec">
-  <div class="sec-eye">Why Black Glide</div>
+  <div class="sec-eye">Why BlackGlide</div>
   <h2>The Difference You<br><em>Can Feel</em></h2>
   <div class="why-grid">
     <div class="why-card">
@@ -349,8 +351,8 @@
     </div>
     <div class="why-card">
       <div class="why-num">04</div>
-      <div class="why-title">Sydney Specialists</div>
-      <div class="why-desc">Born and based in Sydney. Our chauffeurs know every shortcut, every entrance, every preferred drop-off point in the city.</div>
+      <div class="why-title">Local Specialists</div>
+      <div class="why-desc">Local chauffeurs in every city we serve. They know every CBD tower entrance, hotel drop-off and shortcut between meetings.</div>
     </div>
   </div>
 </div>
@@ -378,7 +380,7 @@
         <div class="fleet-info">
           <div class="fleet-itag">Business Sedan</div>
           <div class="fleet-iname">Mercedes E-Class / BMW 5</div>
-          <div class="fleet-iprice">From $95</div>
+          <div class="fleet-iprice">From $95 per transfer</div>
         </div>
       </div>
       <div class="fleet-item">
@@ -386,7 +388,7 @@
         <div class="fleet-info">
           <div class="fleet-itag">Premium SUV</div>
           <div class="fleet-iname">Mercedes GLS / BMW X7</div>
-          <div class="fleet-iprice">From $125</div>
+          <div class="fleet-iprice">From $125 per transfer</div>
         </div>
       </div>
       <div class="fleet-item">
@@ -394,11 +396,12 @@
         <div class="fleet-info">
           <div class="fleet-itag">Special Occasions</div>
           <div class="fleet-iname">Stretch Limousine</div>
-          <div class="fleet-iprice">From $280</div>
+          <div class="fleet-iprice">From $280 per package</div>
         </div>
       </div>
     </div>
   </div>
+  
 </div>
 </div>
 
@@ -434,14 +437,23 @@
 
 <!-- ── COVERAGE ── -->
 <div class="coverage-wrap" id="coverage">
-  <div class="coverage-inner">
+  <div class="city-tabs" role="tablist" aria-label="Choose a city">
+    <button type="button" class="city-tab active" id="ctab-sydney" role="tab" aria-selected="true" aria-controls="city-sydney" data-city-tab="sydney">Sydney</button>
+    <button type="button" class="city-tab" id="ctab-melbourne" role="tab" aria-selected="false" aria-controls="city-melbourne" data-city-tab="melbourne" tabindex="-1">Melbourne</button>
+    <button type="button" class="city-tab" id="ctab-brisbane" role="tab" aria-selected="false" aria-controls="city-brisbane" data-city-tab="brisbane" tabindex="-1">Brisbane</button>
+    <button type="button" class="city-tab" id="ctab-gold-coast" role="tab" aria-selected="false" aria-controls="city-gold-coast" data-city-tab="gold-coast" tabindex="-1">Gold Coast</button>
+    
+  </div>
+  
+  
+  <div class="coverage-inner" id="city-sydney" data-city="sydney" role="tabpanel" aria-labelledby="ctab-sydney">
     <div>
       <div class="sec-eye">Sydney Coverage</div>
       <h2>Every Corner<br>of <em>Sydney</em></h2>
       <p class="sec-desc">From Bondi to the Blue Mountains, Manly to Macquarie Park — our Sydney knowledge is unmatched.</p>
       <div class="coverage-highlight">"Our chauffeurs know Sydney like no one else — every shortcut, every landmark, every preferred entrance."</div>
       <div class="area-list">
-        <span class="area-tag">CBD & City</span>
+        <span class="area-tag">CBD &amp; City</span>
         <span class="area-tag">Sydney Airport</span>
         <span class="area-tag">Eastern Suburbs</span>
         <span class="area-tag">North Shore</span>
@@ -453,9 +465,13 @@
         <span class="area-tag">Hunter Valley</span>
         <span class="area-tag">Blue Mountains</span>
         <span class="area-tag">Wollongong</span>
+        
       </div>
+      <a href="https://blackglide.com.au/sydney/" class="sec-more">Explore Sydney →</a>
     </div>
-    <div class="coverage-map" style="background-image:url('{% static "basecamp/images/sydney-night.webp" %}')">
+    
+    
+    <div class="coverage-map" style="background-image:url('{% static 'basecamp/images/sydney-night.webp' %}')">
       <div style="position:relative;z-index:2;">
       <svg viewBox="0 0 300 360" width="260" height="310" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M90 115 Q118 95 148 106 Q180 116 200 100 Q222 86 244 94 L252 136 Q232 146 212 134 Q190 122 170 138 Q148 155 128 144 Q108 134 90 144 Z" fill="rgba(201,168,76,0.07)" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
@@ -487,8 +503,139 @@
       </svg>
       </div>
     </div>
+
+    
   </div>
+
+  
+  
+  <div class="coverage-inner" id="city-melbourne" data-city="melbourne" role="tabpanel" aria-labelledby="ctab-melbourne" hidden>
+    <div>
+      <div class="sec-eye">Melbourne Coverage</div>
+      <h2>Every Corner<br>of <em>Melbourne</em></h2>
+      <p class="sec-desc">From Tullamarine to St Kilda, Docklands to the Dandenongs — door-to-door across Greater Melbourne.</p>
+      <div class="coverage-highlight">"Laneway hotels, Southbank towers or a Yarra Valley cellar door — your chauffeur knows the way in."</div>
+      <div class="area-list">
+        <span class="area-tag">CBD &amp; Southbank</span>
+        <span class="area-tag">Melbourne Airport</span>
+        <span class="area-tag">Docklands</span>
+        <span class="area-tag">Inner North</span>
+        <span class="area-tag">Inner South</span>
+        <span class="area-tag">Inner East</span>
+        <span class="area-tag">Eastern Suburbs</span>
+        <span class="area-tag">Northern Suburbs</span>
+        <span class="area-tag">Western Suburbs</span>
+        <span class="area-tag">South-East</span>
+        <span class="area-tag">Yarra Valley</span>
+        <span class="area-tag">Mornington Peninsula</span>
+        
+      </div>
+      <a href="https://blackglide.com.au/melbourne/" class="sec-more">Explore Melbourne →</a>
+    </div>
+    
+    <div class="coverage-card">
+      <div class="cc-code" aria-hidden="true">MEL</div>
+      <div class="cc-city">Melbourne</div>
+      <div class="cc-rows">
+        <div class="cc-row"><div class="cc-label">Business</div><div class="cc-val">CBD · Docklands · St Kilda Road · MCEC</div></div>
+        <div class="cc-row"><div class="cc-label">Hotels</div><div class="cc-val">Collins Street · Southbank · South Wharf</div></div>
+        <div class="cc-row"><div class="cc-label">Airport</div><div class="cc-val">Melbourne Airport (MEL) · all terminals</div></div>
+        <div class="cc-row"><div class="cc-label">Cruise</div><div class="cc-val">Station Pier, Port Melbourne</div></div>
+        <div class="cc-row"><div class="cc-label">Day Tours</div><div class="cc-val">Yarra Valley · Mornington Peninsula</div></div>
+        
+      </div>
+      <a href="#booking" class="btn-gold cc-cta">Get a Melbourne Quote</a>
+    </div>
+    
+  </div>
+
+  
+  
+  <div class="coverage-inner" id="city-brisbane" data-city="brisbane" role="tabpanel" aria-labelledby="ctab-brisbane" hidden>
+    <div>
+      <div class="sec-eye">Brisbane Coverage</div>
+      <h2>Every Corner<br>of <em>Brisbane</em></h2>
+      <p class="sec-desc">From Brisbane Airport to South Bank, the Redlands to the north-west — door-to-door across Greater Brisbane.</p>
+      <div class="coverage-highlight">"Riverside hotels, CBD towers or the cruise terminal — every pickup point mapped before you land."</div>
+      <div class="area-list">
+        <span class="area-tag">Brisbane CBD</span>
+        <span class="area-tag">Brisbane Airport</span>
+        <span class="area-tag">South Bank</span>
+        <span class="area-tag">Fortitude Valley</span>
+        <span class="area-tag">Inner South</span>
+        <span class="area-tag">Eastern Suburbs</span>
+        <span class="area-tag">Northern Suburbs</span>
+        <span class="area-tag">Southern Suburbs</span>
+        <span class="area-tag">Western Suburbs</span>
+        <span class="area-tag">North-West</span>
+        <span class="area-tag">Redlands</span>
+        <span class="area-tag">Cruise Terminal</span>
+        
+      </div>
+      <a href="https://blackglide.com.au/brisbane/" class="sec-more">Explore Brisbane →</a>
+    </div>
+    
+    <div class="coverage-card">
+      <div class="cc-code" aria-hidden="true">BNE</div>
+      <div class="cc-city">Brisbane</div>
+      <div class="cc-rows">
+        <div class="cc-row"><div class="cc-label">Business</div><div class="cc-val">CBD · Eagle Street · Newstead · BCEC</div></div>
+        <div class="cc-row"><div class="cc-label">Hotels</div><div class="cc-val">CBD Riverside · South Bank · Fortitude Valley</div></div>
+        <div class="cc-row"><div class="cc-label">Airport</div><div class="cc-val">Brisbane Airport (BNE) · domestic &amp; international</div></div>
+        <div class="cc-row"><div class="cc-label">Cruise</div><div class="cc-val">Brisbane International Cruise Terminal</div></div>
+        <div class="cc-row"><div class="cc-label">Coast Link</div><div class="cc-val">Direct transfers to the Gold Coast</div></div>
+        
+      </div>
+      <a href="#booking" class="btn-gold cc-cta">Get a Brisbane Quote</a>
+    </div>
+    
+  </div>
+
+  
+  
+  <div class="coverage-inner" id="city-gold-coast" data-city="gold-coast" role="tabpanel" aria-labelledby="ctab-gold-coast" hidden>
+    <div>
+      <div class="sec-eye">Gold Coast Coverage</div>
+      <h2>Every Corner<br>of the <em>Gold Coast</em></h2>
+      <p class="sec-desc">From Coolangatta to Coomera, Surfers Paradise to the hinterland — door-to-door along the whole coast.</p>
+      <div class="coverage-highlight">"Beachfront resorts, theme parks or a hinterland retreat — arrive relaxed, wherever you are staying."</div>
+      <div class="area-list">
+        <span class="area-tag">Gold Coast Airport</span>
+        <span class="area-tag">Surfers Paradise</span>
+        <span class="area-tag">Broadbeach</span>
+        <span class="area-tag">Main Beach</span>
+        <span class="area-tag">Burleigh Heads</span>
+        <span class="area-tag">Coolangatta</span>
+        <span class="area-tag">Robina</span>
+        <span class="area-tag">Southern Beaches</span>
+        <span class="area-tag">Northern Gold Coast</span>
+        <span class="area-tag">Coomera</span>
+        <span class="area-tag">Tamborine Mountain</span>
+        <span class="area-tag">Brisbane Airport</span>
+        
+      </div>
+      <a href="https://blackglide.com.au/gold-coast/" class="sec-more">Explore Gold Coast →</a>
+    </div>
+    
+    <div class="coverage-card">
+      <div class="cc-code" aria-hidden="true">OOL</div>
+      <div class="cc-city">Gold Coast</div>
+      <div class="cc-rows">
+        <div class="cc-row"><div class="cc-label">Hotels</div><div class="cc-val">Surfers Paradise · Broadbeach · Main Beach</div></div>
+        <div class="cc-row"><div class="cc-label">Business</div><div class="cc-val">Southport · Broadbeach convention centre · Robina</div></div>
+        <div class="cc-row"><div class="cc-label">Airport</div><div class="cc-val">Gold Coast Airport (OOL) · Coolangatta</div></div>
+        <div class="cc-row"><div class="cc-label">Brisbane</div><div class="cc-val">Brisbane Airport (BNE) transfers</div></div>
+        <div class="cc-row"><div class="cc-label">Day Tours</div><div class="cc-val">Tamborine Mountain · Gold Coast hinterland</div></div>
+        
+      </div>
+      <a href="#booking" class="btn-gold cc-cta">Get a Gold Coast Quote</a>
+    </div>
+    
+  </div>
+
+  
 </div>
+
 
 <!-- ── REVIEWS ── -->
 <div class="reviews-wrap" id="reviews">
@@ -496,12 +643,13 @@
   <div class="reviews-header">
     <div>
       <div class="sec-eye">Client Reviews</div>
-      <h2>Trusted by Sydney's<br><em>Finest</em></h2>
+      <h2>Trusted by Australia's<br><em>Finest</em></h2>
     </div>
     <div class="google-badge">
       <div>
         <div class="google-stars">★★★★★</div>
-        <div class="google-info"><strong>4.9 / 5.0</strong>Based on 180+ Google Reviews</div>
+        <div class="google-info"><strong>4.9 / 5.0</strong>Google Rating</div>
+        <a href="https://blackglide.com.au/reviews/" class="google-more">Read all reviews →</a>
       </div>
     </div>
   </div>
@@ -509,24 +657,45 @@
     <div class="test">
       <div class="test-stars">★★★★★</div>
       <div class="qmark">"</div>
-      <div class="qtext">Black Glide is the only car service I trust for CBD meetings. The instant online booking was so easy — price shown upfront, no surprises.</div>
+      <div class="qtext">BlackGlide is the only car service I trust for CBD meetings. The instant online booking was so easy — price shown upfront, no surprises.</div>
       <div class="qauthor">James Whitfield</div>
       <div class="qrole">Managing Director · Sydney CBD</div>
     </div>
     <div class="test">
       <div class="test-stars">★★★★★</div>
       <div class="qmark">"</div>
-      <div class="qtext">Our wedding day was flawless. The Black Glide team coordinated everything perfectly — the S-Class was stunning and our chauffeur was exceptional.</div>
+      <div class="qtext">Our wedding day was flawless. The BlackGlide team coordinated everything perfectly — the S-Class was stunning and our chauffeur was exceptional.</div>
       <div class="qauthor">Sophie & Michael Chen</div>
       <div class="qrole">Wedding · Northern Beaches</div>
     </div>
     <div class="test">
       <div class="test-stars">★★★★★</div>
       <div class="qmark">"</div>
-      <div class="qtext">Flight was delayed 2 hours and my chauffeur already knew when I landed. That level of service is why I book Black Glide every Sydney visit.</div>
+      <div class="qtext">Flight was delayed 2 hours and my chauffeur already knew when I landed. That level of service is why I book BlackGlide every Sydney visit.</div>
       <div class="qauthor">Alexandra Voss</div>
       <div class="qrole">International Executive · Regular Client</div>
     </div>
+  </div>
+</div>
+</div>
+
+<!-- ── FAQ ── -->
+<div class="faq-wrap" id="faq">
+<div class="sec">
+  <div class="sec-eye">FAQ</div>
+  <h2>Questions,<br><em>Answered</em></h2>
+  <p class="sec-desc">Everything you need to know before you book.</p>
+  <div class="faq-list">
+    <details class="faq-item"><summary>Do you offer corporate accounts?</summary><p>Yes. Corporate accounts get monthly invoicing, priority dispatch and one booking contact for your team's airport transfers, CBD meetings and visiting executives in Sydney, Melbourne, Brisbane and the Gold Coast.</p></details>
+    <details class="faq-item"><summary>Can hotels book transfers for their guests?</summary><p>Yes. Hotel concierges and front desks can book airport and city transfers on a guest's behalf, and your chauffeur meets the guest in the lobby or at the hotel entrance.</p></details>
+    <details class="faq-item"><summary>How far in advance should I book?</summary><p>We recommend at least 24–48 hours' notice for standard transfers, and 2–4 weeks for weddings and events to guarantee your preferred vehicle.</p></details>
+    <details class="faq-item"><summary>What's included in the price?</summary><p>Every quote is all-inclusive — your chauffeur, the vehicle and standard waiting time. No surge pricing and no hidden fees.</p></details>
+    <details class="faq-item"><summary>What happens if my flight is delayed?</summary><p>We track your flight in real time and adjust your pickup automatically, so you're covered whether you land early or late.</p></details>
+    <details class="faq-item"><summary>Can I book a return trip?</summary><p>Yes — tick "Add return booking" in the booking form and enter your return date and time. We quote both legs together.</p></details>
+    <details class="faq-item"><summary>Do you provide child seats?</summary><p>Yes, infant and booster seats are available on request — just let us know when you book.</p></details>
+    <details class="faq-item"><summary>Can I hire a chauffeur by the hour or for the full day?</summary><p>Yes. Our hourly and full-day hire gives you a dedicated chauffeur and vehicle for meetings, events or multiple stops.</p></details>
+    <details class="faq-item"><summary>Which areas do you service?</summary><p>We cover Sydney, Melbourne, Brisbane and the Gold Coast, including airport transfers and cruise terminals in each city.</p></details>
+    <details class="faq-item"><summary>What's your cancellation policy?</summary><p>Free cancellation up to 24 hours before pickup. Full details are confirmed at the time of booking.</p></details>
   </div>
 </div>
 </div>
@@ -537,11 +706,11 @@
     <div>
       <div class="sec-eye">Get In Touch</div>
       <h2>Ready to<br><em>Ride?</em></h2>
-      <p class="sec-desc">Our Sydney team is available around the clock. Bookings accepted from 2 hours to months in advance.</p>
+      <p class="sec-desc">Our team is available around the clock in all four cities. Bookings accepted from 2 hours to months in advance.</p>
       <div class="contact-block">
         <div>
           <div class="ci-label">Phone</div>
-          <div class="ci-val"><a href="tel:1300253300">1300 253 300</a></div>
+          <div class="ci-val"><a href="tel:0406883355">0406 883 355</a></div>
         </div>
         <div>
           <div class="ci-label">After Hours</div>
@@ -553,78 +722,65 @@
         </div>
         <div>
           <div class="ci-label">Service Area</div>
-          <div class="ci-sub">Sydney, Melbourne{# , Brisbane — Brisbane not served #} and Gold Coast</div>
+          <div class="ci-sub">Sydney, Melbourne, Brisbane and Gold Coast</div>
         </div>
       </div>
     </div>
-    <div class="full-form">
+    <form class="full-form" id="bookingForm" novalidate>
+      
+      
+      
+      <input type="hidden" name="service_type" id="bg-service" value="">
+      <div class="f-group"><label class="f-label" for="bg-pax">No. of Passengers</label><input class="f-input" type="number" name="no_of_passenger" id="bg-pax" min="1" max="20" inputmode="numeric" placeholder="1" value=""></div>
       <div class="f-row">
-        <div class="f-group"><div class="f-label">First Name</div><input class="f-input" type="text" placeholder="James"></div>
-        <div class="f-group"><div class="f-label">Last Name</div><input class="f-input" type="text" placeholder="Whitfield"></div>
-      </div>
-      <div class="f-group"><div class="f-label">Phone Number</div><input class="f-input" type="tel" placeholder="0400 000 000"></div>
-      <div class="f-group"><div class="f-label">Email Address</div><input class="f-input" type="email" placeholder="james@company.com.au"></div>
-      <div class="f-group">
-        <div class="f-label">Service Type</div>
-        <select class="f-input">
-          <option>Airport Transfer (SYD)</option>
-          <option>Corporate & Executive</option>
-          <option>Wedding & Events</option>
-          <option>Hourly Hire</option>
-          <option>Winery / Day Tour</option>
-          <option>Group Transfer</option>
-          <option>Corporate Account Enquiry</option>
-        </select>
-      </div>
-      <div class="f-row">
-        <div class="f-group"><div class="f-label">Date</div><input class="f-input" type="date" id="bg-date"></div>
+        <div class="f-group"><label class="f-label" for="bg-date">Date</label><input class="f-input date-picker" type="date" name="pickup_date" id="bg-date" required placeholder="Choose date" data-datepicker-options="{&quot;altInput&quot;: true, &quot;altFormat&quot;: &quot;F j, Y&quot;, &quot;dateFormat&quot;: &quot;Y-m-d&quot;}" value=""></div>
         <div class="f-group">
-          <div class="f-label">Time</div>
-          <input class="f-input" type="time" name="pickup_time" id="bg-pickup-time">
-          <div id="bg-midnight-note" style="display:none;color:#dc3545;font-weight:600;font-size:13px;margin-top:4px">⚠ No pickups at midnight — set to 12:00 PM</div>
+          <label class="f-label" for="bg-pickup-time">Time</label>
+          <input class="f-input" type="time" name="pickup_time" id="bg-pickup-time" data-no-midnight value="">
+          <div class="f-midnight-note">⚠ No pickups at midnight — set to 12:00 PM</div>
         </div>
       </div>
-      <div class="f-group"><div class="f-label">Pickup Location</div><input class="f-input" type="text" id="bg-pickup" placeholder="Sydney CBD / Airport / Suburb"></div>
-      <div class="f-group"><div class="f-label">Destination</div><input class="f-input" type="text" id="bg-dropoff" placeholder="Address, Suburb or Venue"></div>
-      <button class="f-submit" onclick="submitEnquiry()">Send Enquiry →</button>
-    </div>
+      <div class="f-group"><label class="f-label" for="bg-pickup">Pickup Location</label><input class="f-input" type="text" name="start_point" id="bg-pickup" placeholder="Airport, Hotel or Suburb" required data-places-autocomplete value=""></div>
+      <div class="f-group"><label class="f-label" for="bg-dropoff">Destination</label><input class="f-input" type="text" name="end_point" id="bg-dropoff" placeholder="Address, Suburb or Venue" required data-places-autocomplete value=""></div>
+
+      <button type="submit" class="f-submit">Continue Enquiry →</button>
+    </form>
   </div>
 </div>
+
+
 
 <!-- ── FOOTER ── -->
 <footer>
   <div class="footer-in">
     <div class="ft">
       <div>
-        <div class="flogo">Black <span>Glide</span></div>
-        <div class="fdesc">Sydney's most distinguished chauffeur service. Delivering exceptional journeys for those who demand nothing but the finest.</div>
-        <div class="fdesc fpartner">Ready to ride in style? Browse our premium fleet and book your chauffeur online at <a href="https://blackglide.com.au/" target="_blank" rel="noopener">blackglide.com.au</a>.</div>
+        <div class="flogo">Black<span>Glide</span></div>
+        <div class="fdesc">Sydney chauffeur service based in Crows Nest, also serving Melbourne, Brisbane and the Gold Coast. Delivering exceptional journeys for those who demand nothing but the finest.</div>
+        <div class="fdesc fpartner">Just need a simple, affordable airport ride? Our sister service <a href="https://easygoshuttle.com.au/" target="_blank" rel="noopener">EasyGo Airport Shuttle</a> offers fixed-price, door-to-door transfers in the same cities.</div>
       </div>
       <div>
         <div class="fhead">Services</div>
         <ul class="flinks">
-          <li><a href="https://blackglide.com.au/#services">Airport Transfers</a></li>
-          <li><a href="https://blackglide.com.au/#services">Corporate Hire</a></li>
-          <li><a href="https://blackglide.com.au/#services">Weddings</a></li>
-          <li><a href="https://blackglide.com.au/#services">Hourly Hire</a></li>
-          <li><a href="https://blackglide.com.au/#services">Day Tours</a></li>
+          <li><a href="https://blackglide.com.au/sydney-airport-transfers/">Sydney Airport Transfers</a></li>
+          <li><a href="https://blackglide.com.au/hotel-transfers-sydney/">Sydney Hotel Transfers</a></li>
+          <li><a href="https://blackglide.com.au/corporate-chauffeur-sydney/">Corporate Chauffeur</a></li>
+          <li><a href="#services">All Services</a></li>
         </ul>
       </div>
       <div>
-        <div class="fhead">Sydney Areas</div>
+        <div class="fhead">Cities</div>
         <ul class="flinks">
-          <li><a href="https://blackglide.com.au/inquiry/">CBD & City</a></li>
-          <li><a href="https://blackglide.com.au/inquiry/">Eastern Suburbs</a></li>
-          <li><a href="https://blackglide.com.au/inquiry/">North Shore</a></li>
-          <li><a href="https://blackglide.com.au/inquiry/">Northern Beaches</a></li>
-          <li><a href="https://blackglide.com.au/inquiry/">Inner West & West</a></li>
+          <li><a href="https://blackglide.com.au/sydney/">Sydney</a></li>
+          <li><a href="https://blackglide.com.au/melbourne/">Melbourne</a></li>
+          <li><a href="https://blackglide.com.au/brisbane/">Brisbane</a></li>
+          <li><a href="https://blackglide.com.au/gold-coast/">Gold Coast</a></li>
         </ul>
       </div>
       <div>
         <div class="fhead">Company</div>
         <ul class="flinks">
           <li><a href="https://blackglide.com.au/about/">About Us</a></li>
-          <li><a href="https://blackglide.com.au/properties/">Our Fleet</a></li>
           <li><a href="https://blackglide.com.au/contact/">Corporate Accounts</a></li>
           <li><a href="https://blackglide.com.au/contact/">Join Our Fleet</a></li>
           <li><a href="https://blackglide.com.au/reviews/">Reviews</a></li>
@@ -633,12 +789,137 @@
       </div>
     </div>
     <div class="fb">
-      <div class="fcopy">© 2025 Black Glide Pty Ltd · ABN 00 000 000 000 · Sydney NSW 2000 · Passenger Transport Accredited</div>
-      <a class="fbadge" href="https://blackglide.com.au/" target="_blank" rel="noopener">blackglide.com.au</a>
+      <div class="fcopy"><span>© 2026 BlackGlide</span> · <span>Nexflow Ventures Pty Ltd</span> · <span>ABN 25 697 358 535</span> · <span>119 Willoughby Road, Crows Nest NSW 2065</span></div>
+      <div class="flegal"><a href="https://blackglide.com.au/privacy/">Privacy</a><a href="https://blackglide.com.au/terms/">Terms</a><a href="https://blackglide.com.au/refunds/">Refunds</a></div>
     </div>
   </div>
 </footer>
 
-<script src="{% static 'basecamp/js/blackglide.js' %}"></script>
+<!-- Hidden staff entry (mirrors easygo's .admin-btn): invisible until hovered, desktop only. -->
+<a href="https://blackglide.com.au/staff/" class="staff-btn" rel="nofollow" tabindex="-1">Staff</a>
+
+<script src="{% static 'basecamp/blackglide/blackglide.js' %}"></script>
+<script src="{% static 'basecamp/blackglide/nav-dropdown.js' %}"></script>
+<script src="{% static 'basecamp/blackglide/flatpickr.min.js' %}" defer></script>
+<script src="{% static 'basecamp/blackglide/date-picker.js' %}" defer></script>
+
+
+
+<script id="fully-booked-dates" type="application/json">{}</script>
+<style>
+  .fully-booked-notice {
+    margin-top: .5rem;
+    padding: .6rem .8rem;
+    border-left: 4px solid #d97706;
+    border-radius: 4px;
+    background: #fff7ed;
+    color: #7c2d12;
+    font-size: .875rem;
+    line-height: 1.4;
+    text-align: left;
+  }
+  .flatpickr-day.fully-booked:not(.selected) {
+    background: #fde2e2;
+    border-color: #fde2e2;
+    color: #991b1b;
+  }
+</style>
+<script>
+(function () {
+  // {region slug | '*': [ISO dates]}
+  var FULL_DATES = JSON.parse(document.getElementById('fully-booked-dates').textContent || '{}');
+  if (!Object.keys(FULL_DATES).length) return;
+
+  var PAGE_REGION = '';
+  var FIELDS = 'input[name="pickup_date"], input[name="return_pickup_date"], input[name="date"]';
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+    'August', 'September', 'October', 'November', 'December'];
+
+  function message(value) {
+    var parts = value.split('-');
+    var label = parseInt(parts[2], 10) + ' ' + MONTHS[parseInt(parts[1], 10) - 1];
+    return '<b>We\'re fully booked on ' + label + '.</b>';
+  }
+
+  function regionOf(input) {
+    var field = input.form && input.form.querySelector('[name="region"]');
+    return (field && field.value) || PAGE_REGION;
+  }
+  function isFull(input, value) {
+    var dates = (FULL_DATES[regionOf(input)] || []).concat(FULL_DATES['*'] || []);
+    return dates.indexOf(value) !== -1;
+  }
+
+  function update(input) {
+    if (input.hasAttribute('data-skip-booking-notice')) return;
+    // flatpickr altInput 이 있으면 화면에 보이는 칸은 그쪽이다
+    var anchor = (input._flatpickr && input._flatpickr.altInput) || input;
+    var notice = input._fullyBookedNotice;
+    var value = (input.value || '').slice(0, 10);
+
+    if (!isFull(input, value)) {
+      if (notice) notice.hidden = true;
+      return;
+    }
+    if (!notice) {
+      notice = document.createElement('div');
+      notice.className = 'fully-booked-notice';
+      notice.setAttribute('role', 'alert');
+      input._fullyBookedNotice = notice;
+    }
+    notice.innerHTML = message(value);
+    anchor.insertAdjacentElement('afterend', notice);
+    notice.hidden = false;
+  }
+
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches) return;
+    if (e.target.matches(FIELDS)) update(e.target);
+    // 지역 선택을 바꾸면 같은 폼의 날짜칸 안내와 달력 표시도 다시 판단한다
+    else if (e.target.matches('[name="region"]') && e.target.form) {
+      e.target.form.querySelectorAll(FIELDS).forEach(function (input) {
+        update(input);
+        if (input._flatpickr) input._flatpickr.redraw();
+      });
+    }
+  });
+  // 다음 단계 페이지처럼 날짜가 이미 채워진 읽기 전용 칸
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll(FIELDS).forEach(function (input) {
+      if (input.readOnly && input.type !== 'hidden') update(input);
+    });
+  });
+
+  // flatpickr 달력에서 full 날짜 칸을 색칠한다 (date-picker.js 는 defer 라 load 시점엔 초기화돼 있다)
+  function isoOf(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function markFullDay(dObj, dStr, fp, dayElem) {
+    if (isFull(fp.input, isoOf(dayElem.dateObj))) {
+      dayElem.classList.add('fully-booked');
+      dayElem.title = 'Fully booked';
+    }
+  }
+  window.addEventListener('load', function () {
+    document.querySelectorAll(FIELDS).forEach(function (input) {
+      var fp = input._flatpickr;
+      if (!fp || input.hasAttribute('data-skip-booking-notice')) return;
+      fp.config.onDayCreate.push(markFullDay);
+      fp.redraw();
+    });
+  });
+})();
+</script>
+
+
+
+<script>
+// easygo 사본: 이 폼은 BlackGlide 문의 페이지로 여정만 넘긴다 (이름·연락처는 그쪽에서 입력).
+document.getElementById('bookingForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  goInquiry({service:val('bg-service'),pickup:val('bg-pickup'),dropoff:val('bg-dropoff'),
+    date:val('bg-date').slice(0,10),time:val('bg-pickup-time'),passengers:val('bg-pax')});
+});
+</script>
 </body>
 </html>

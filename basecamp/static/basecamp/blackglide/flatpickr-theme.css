@@ -1,0 +1,62 @@
+/* EasyGo's flatpickr theme, copied verbatim: the rules from easygo
+   basecamp/css/theme.min.css (rounded calendar, purple accent) followed by
+   basecamp/css/head_home.css (dark slate header, orange arrow hover).
+   Changes from easygo: the previous-month arrow gets the same dark
+   background as the next-month one (easygo only styled next-month), and
+   the dark header/weekday row reach the calendar's edges, and the
+   month/year hover keeps the white text readable (bottom rules). */
+
+.flatpickr-calendar{width:325px;padding:0 .5rem;border-radius:.75rem;box-shadow:-0.0625rem 0 0.625rem 0 rgba(0,0,0,0.07),0.3125rem 1.25rem 2.5rem 0 rgba(0,0,0,0.04);border:0}
+.flatpickr-innerContainer{padding-bottom:1.125rem}
+.flatpickr-months{padding:.75rem 0}
+.flatpickr-months svg{vertical-align:top}
+.flatpickr-months .flatpickr-prev-month,.flatpickr-months .flatpickr-next-month{top:.75rem}
+.flatpickr-months .flatpickr-prev-month:hover svg,.flatpickr-months .flatpickr-next-month:hover svg{fill:#a07830}
+.flatpickr-current-month .flatpickr-monthDropdown-months{padding:.25rem;-webkit-appearance:none;-moz-appearance:none;appearance:none}
+.flatpickr-day{border-radius:0;border-radius:.75rem}
+.flatpickr-day:hover:not(.flatpickr-disabled):not(.today):not(.selected){border-color:#f3ead0;background-color:#f3ead0}
+.flatpickr-day.today{border-color:rgba(201,168,76,0.5) !important;color:#a07830 !important}
+.flatpickr-day.today.selected{color:#fff !important}
+.flatpickr-day.today:hover{background-color:transparent}
+.flatpickr-day.selected{border-color:#a07830 !important;background-color:#a07830 !important}
+.flatpickr-day.flatpickr-disabled{color:#d8d6cf !important}
+.flatpickr-day.nextMonthDay{color:#9a978f}
+.flatpickr-day.inRange{border-color:#f3ead0 !important;background-color:#f3ead0 !important;box-shadow:-5px 0 0 #f3ead0,5px 0 0 #f3ead0}
+.flatpickr-day.startRange,.flatpickr-day.endRange,.flatpickr-day.endRange.seleced,.flatpickr-day.endRange:hover{border-color:#a07830 !important;background-color:#a07830 !important}
+.flatpickr-day.selected.endRange,.flatpickr-day.startRange.endRange,.flatpickr-day.endRange.endRange{border-radius:0;border-radius:0 .75rem .75rem 0}
+.flatpickr-day.selected.startRange,.flatpickr-day.startRange.startRange,.flatpickr-day.endRange.startRange{border-radius:0;border-radius:.75rem 0 0 .75rem}
+.flatpickr-day.selected.startRange+.endRange:not(:nth-child(7n+1)),.flatpickr-day.startRange.startRange+.endRange:not(:nth-child(7n+1)),.flatpickr-day.endRange.startRange+.endRange:not(:nth-child(7n+1)){box-shadow:-10px 0 0 #a07830}
+.flatpickr-time{margin-bottom:.5rem}
+.flatpickr-time input:hover,.flatpickr-time .flatpickr-am-pm:hover,.flatpickr-time input:focus,.flatpickr-time .flatpickr-am-pm:focus{background-color:#f3ead0}
+.flatpickr-time input.flatpickr-hour{font-weight:600}
+.numInputWrapper:hover,.flatpickr-current-month .flatpickr-monthDropdown-months:hover{background-color:#f3ead0}
+.flatpickr-months { background: #1a1a1a; border-radius: 5px 5px 0 0; }
+.flatpickr-months .flatpickr-month { background: #1a1a1a; color: #fff; fill: #fff; }
+.flatpickr-months .flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month { background: #1a1a1a; color: #fff; fill: #fff; }
+.flatpickr-months .flatpickr-prev-month:hover svg,
+.flatpickr-months .flatpickr-next-month:hover svg { fill: #c9a84c; }
+.flatpickr-current-month .flatpickr-monthDropdown-months { color: #fff; }
+.flatpickr-current-month input.cur-year { color: #fff; }
+.flatpickr-weekdays { background: #1a1a1a; }
+.flatpickr-weekday { background: #1a1a1a; color: #fff !important; }
+
+/* Fill the side gaps: .flatpickr-calendar has padding 0 .5rem (above), so
+   stretch the dark header and weekday row back out over that padding, and
+   round the header's top corners to match the calendar's .75rem radius.
+   The weekday row sits inside .flatpickr-innerContainer, whose vendor
+   overflow:hidden clipped the stretched edges back to white — let it
+   overflow (.flatpickr-days still clips the month-change animation), and
+   give .flatpickr-rContainer the full width so 100% + 1rem reaches both
+   edges exactly. */
+.flatpickr-months { margin: 0 -.5rem; padding-left: .5rem; padding-right: .5rem; border-radius: .75rem .75rem 0 0; }
+.flatpickr-innerContainer { overflow: visible; }
+.flatpickr-rContainer { width: 100%; }
+.flatpickr-weekdays { box-sizing: border-box; width: calc(100% + 1rem); margin: 0 -.5rem; padding: 0 .5rem; }
+
+/* Month/year hover: the theme's light #f3ead0 hover background made the
+   white header text vanish — use a lighter slate instead. The month
+   dropdown's options open on a white list, so give them dark text. */
+.flatpickr-current-month .numInputWrapper:hover,
+.flatpickr-current-month .flatpickr-monthDropdown-months:hover { background-color: rgba(255, 255, 255, .15); }
+.flatpickr-current-month .flatpickr-monthDropdown-months .flatpickr-monthDropdown-month { color: #1a1a1a; background-color: #fff; }
