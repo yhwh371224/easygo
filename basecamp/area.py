@@ -44,7 +44,7 @@ suburbs = get_suburbs()
 
 
 # 캐러셀 이름 → Sydney RegionSuburb slug
-_CAROUSEL_SLUGS = {'Hotels In CBD': 'sydney-cbd'}
+_CAROUSEL_SLUGS = {}  # 'Hotels In CBD' → hotels-in-cbd (카드가 링크하는 페이지와 같은 가격, 2026-12-02)
 
 
 def get_carousel_suburbs():
@@ -67,5 +67,5 @@ def get_carousel_suburbs():
             continue
         card['price'] = price
         card['description'] = f"Private airport transfer for 1–2 passengers from ${price}."
-        card['extra'] = '*additional $10 per person from the 3rd passenger*'
+        card['extra'] = '*+$10 for each additional passenger from the 3rd*'
     return cards
