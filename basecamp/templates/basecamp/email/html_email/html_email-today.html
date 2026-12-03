@@ -333,6 +333,15 @@
 																{% else %}
 																	<a href="tel:{{ driver_contact }}">{{ driver_contact }}</a>
 																{% endif %}<br>
+																{% if driver_car %}
+																• Vehicle: {{ driver_car }}<br>
+																{% endif %}
+																{% if driver_plate %}
+																• Vehicle plate: {{ driver_plate }}<br>
+																{% endif %}
+																<small style="display:block;margin-top:8px;font-size:11px;line-height:16px;color:#a0a0a0;">
+																Please note: your driver and the vehicle may change without notice.
+																</small>
 															</td>
 														</tr>
 													</table>

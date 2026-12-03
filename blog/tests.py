@@ -2630,7 +2630,31 @@ class ArrivalReminderTests(TestCase):
         html = self._render_departure_today(show_driver_details=True)
         self.assertIn('Test Driver', html)
         self.assertIn('0400000000', html)
-        self.assertNotIn('Vehicle', html)
+        self.assertNotIn('Vehicle', html)  # 차량 정보가 비어 있으면 줄 자체가 없다
+
+    @patch('blog.bird_proxy.create_bird_mapping', return_value=True)
+    @patch('blog.bird_proxy.close_bird_mapping', return_value=True)
+    def test_show_driver_details_adds_vehicle_to_departure_today_mail(self, *_):
+        from django.template.loader import render_to_string
+        from utils.booking_helper import build_reminder_context
+
+        driver = make_driver(region=self.region)
+        driver.driver_car = 'Toyota HiAce'
+        driver.driver_plate = 'AB12CD'
+        driver.save()
+        post = self.make_arrival(direction='Drop off to Intl Airport', driver=driver, show_driver_details=True)
+        html = render_to_string('basecamp/email/html_email/html_email-today.html',
+                                build_reminder_context(post, '10:45 AM', driver))
+        self.assertIn('Vehicle: Toyota HiAce', html)
+        self.assertIn('Vehicle plate: AB12CD', html)
+        self.assertIn('may change without notice', html)
+
+        post.show_driver_details = False
+        html = render_to_string('basecamp/email/html_email/html_email-today.html',
+                                build_reminder_context(post, '10:45 AM', driver))
+        self.assertNotIn('Toyota HiAce', html)
+        self.assertNotIn('AB12CD', html)
+        self.assertNotIn('may change without notice', html)
 
     @patch('blog.bird_proxy.create_bird_mapping', return_value=True)
     @patch('blog.bird_proxy.close_bird_mapping', return_value=True)
